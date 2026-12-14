@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한화시스템 4대 전략 신사업 추진안 | 임원 보고용 인포그래픽</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans KR (design.md 공식 권장 글꼴) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       한화시스템 공식 홈페이지 기반 디자인 토큰 (design.md 준수)
+       - Paper: #FFFFFF / Ink: #282828 / Navy: #0A1423 / On-Dark: #FFFFFF
+       - Orange: #F37321 (배지·선·단일 강조) / Orange Text: #99400B (고대비 6.79:1)
+       - Orange Tint: #FDEDE3 / Chart Blue: #294A70 / Slate: #5B6471
+       - Mist: #F4F6F8 / Line: #D7DDE4 / Inactive: #EFEFEF
+       ========================================================================= */
+    :root {
+      --paper: #FFFFFF;
+      --ink: #282828;
+      --black: #000000;
+      --inactive: #EFEFEF;
+      --orange: #F37321;
+      --orange-text: #99400B;
+      --orange-tint: #FDEDE3;
+      --navy: #0A1423;
+      --blue: #294A70;
+      --slate: #5B6471;
+      --mist: #F4F6F8;
+      --line: #D7DDE4;
+      --on-dark: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 장 라벨 (좌측 주황색 짧은 선 + 장 이름) */
+    .chapter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--orange-text);
+      text-transform: uppercase;
+    }
+    .chapter-label::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 3px;
+      background-color: var(--orange);
+      border-radius: 2px;
+    }
+    .chapter-label-dark {
+      color: #FDBA8C;
+    }
+
+    /* 카드 & 패널 */
+    .hs-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .hs-card-mist {
+      background-color: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .hs-navy-panel {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border-radius: 8px;
+    }
+
+    /* 번호 배지 (오렌지 배경 위 짙은 네이비 텍스트로 고대비 확보) */
+    .orange-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background-color: var(--orange);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* 계약·검증 상태 배지 (색 + 텍스트 병기 원칙) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .status-contract {
+      background-color: #E8F0F8;
+      color: var(--blue);
+      border: 1px solid #C6D8EB;
+    }
+    .status-pilot {
+      background-color: var(--orange-tint);
+      color: var(--orange-text);
+      border: 1px solid #F6C5A4;
+    }
+    .status-verify {
+      background-color: var(--inactive);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* 버튼 스타일 */
+    .hs-tab-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background-color: var(--paper);
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .hs-tab-btn:hover {
+      border-color: var(--blue);
+      color: var(--navy);
+    }
+    .hs-tab-btn.is-active {
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border-color: var(--navy);
+    }
+
+    .hs-tab-btn-dark {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .hs-tab-btn-dark:hover {
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+    .hs-tab-btn-dark.is-active {
+      background-color: var(--orange);
+      color: var(--navy);
+      border-color: var(--orange);
+      font-weight: 800;
+    }
+
+    /* SWOT 하이라이트 연동 */
+    .swot-cell {
+      transition: opacity 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .swot-cell.is-highlighted {
+      border-color: var(--orange) !important;
+      box-shadow: inset 0 0 0 1px var(--orange);
+      opacity: 1;
+    }
+    .swot-cell.is-dimmed {
+      opacity: 0.38;
+    }
+
+    /* 커스텀 결재 체크박스 */
+    .hs-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--blue);
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .hs-checkbox:checked {
+      background-color: var(--orange);
+      border-color: var(--orange);
+    }
+    .hs-checkbox:checked::after {
+      content: "✓";
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* 상단 스크롤 진행 바 */
+    #scrollProgress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--orange);
+      transition: width 0.1s linear;
+    }
+
+    /* 라이브 발표용 하단 챕터 내비게이터 */
+    .briefing-dock {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 45;
+      background-color: var(--navy);
+      color: var(--on-dark);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 8px 14px;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(10, 20, 35, 0.28);
+    }
+
+    /* =========================================================================
+       임원 보고용 절제된 에어로스페이스 모션 & 인터페이스 애니메이션
+       ========================================================================= */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes radarSweep {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitDrift {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes signalPing {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      75% { transform: scale(2.35); opacity: 0; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -44; }
+    }
+
+    @keyframes arrowNudgeX {
+      0%, 100% { transform: translateX(0); opacity: 0.7; }
+      50% { transform: translateX(5px); opacity: 1; }
+    }
+
+    @keyframes arrowNudgeY {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(4px); opacity: 1; }
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @keyframes dividerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @keyframes dataBarSlow {
+      0% { width: 12%; opacity: 0.5; }
+      85% { width: 92%; opacity: 0.85; }
+      100% { width: 92%; opacity: 0.5; }
+    }
+
+    @keyframes dataBarFast {
+      0% { width: 0%; opacity: 1; }
+      28% { width: 100%; opacity: 1; }
+      82% { width: 100%; opacity: 0.9; }
+      100% { width: 100%; opacity: 0.45; }
+    }
+
+    @keyframes nodeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes panelFlash {
+      0% { background-color: var(--orange-tint); }
+      100% { background-color: var(--mist); }
+    }
+
+    .hero-enter {
+      opacity: 0;
+      animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.06s; }
+    .hero-delay-2 { animation-delay: 0.16s; }
+    .hero-delay-3 { animation-delay: 0.26s; }
+    .hero-delay-4 { animation-delay: 0.36s; }
+    .hero-delay-5 { animation-delay: 0.46s; }
+
+    .radar-beam-group {
+      transform-origin: 240px 240px;
+      animation: radarSweep 14s linear infinite;
+    }
+    .orbit-ring-spin {
+      transform-origin: 240px 240px;
+      animation: orbitDrift 36s linear infinite;
+    }
+    .svg-dash-flow {
+      animation: dashFlow 2.8s linear infinite;
+    }
+    .svg-ping-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: signalPing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .svg-ping-ring-delay {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: signalPing 2.6s cubic-bezier(0, 0, 0.2, 1) 1.3s infinite;
+    }
+    .live-dot {
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+
+    /* 스크롤 리빌 (기본 노출 보장 + JS 활성 시 부드러운 등장) */
+    .js-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .js-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hs-interactive-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hs-interactive-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 24px rgba(10, 20, 35, 0.08);
+    }
+
+    .matrix-node {
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .matrix-node:hover {
+      transform: scale(1.08);
+    }
+
+    .flow-arrow-x { animation: arrowNudgeX 1.6s ease-in-out infinite; }
+    .flow-arrow-y { animation: arrowNudgeY 1.5s ease-in-out infinite; }
+
+    .divider-scan-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(243, 115, 33, 0.9), transparent);
+      animation: dividerSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .latency-bar-slow { animation: dataBarSlow 6.5s linear infinite; }
+    .latency-bar-fast { animation: dataBarFast 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+    .roadmap-btn {
+      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+    .roadmap-btn:hover { transform: translateY(-2px); }
+    .roadmap-btn.is-active-ms {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+      box-shadow: 0 4px 12px rgba(10, 20, 35, 0.18);
+    }
+    .ms-flash { animation: panelFlash 0.6s ease; }
+
+    .float-subtle { animation: nodeFloat 3.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-enter, .js-ready .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body {
+        background-color: #FFFFFF !important;
+        color: #282828 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero-enter, .js-ready .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      section, article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header id="topNav" class="no-print fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b border-transparent" style="background-color: rgba(10, 20, 35, 0.94); backdrop-filter: blur(8px);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- 브랜드 워드마크 -->
+      <a href="#cover" class="flex items-center gap-3 focus:outline-none">
+        <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--orange);"></span>
+        <span class="text-base sm:text-lg font-black tracking-tight text-white">한화시스템</span>
+        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 text-slate-200 border border-white/15">
+          대외비 · 임원 보고
+        </span>
+      </a>
+
+      <!-- 데스크톱 섹션 내비게이션 -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-200" aria-label="보고서 섹션 이동">
+        <a href="#summary" class="hover:text-white transition-colors">경영진 요약</a>
+        <a href="#market" class="hover:text-white transition-colors">자본 재배치</a>
+        <a href="#swot" class="hover:text-white transition-colors">SWOT</a>
+        <a href="#three-c" class="hover:text-white transition-colors">3C 비교</a>
+        <a href="#pest" class="hover:text-white transition-colors">PEST</a>
+        <a href="#pillars" class="hover:text-white transition-colors">4대 신사업</a>
+        <a href="#roadmap" class="hover:text-white transition-colors">실행 로드맵</a>
+        <a href="#approval" class="hover:text-white transition-colors">승인 요청</a>
+        <a href="#appendix" class="hover:text-white transition-colors">팩트체크</a>
+      </nav>
+
+      <!-- 우측 인쇄 & 모바일 메뉴 -->
+      <div class="flex items-center gap-2.5">
+        <button id="printBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-extrabold transition-opacity hover:opacity-90 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">
+          <span>PDF / 인쇄</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-md border border-white/25 text-white cursor-pointer" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="2" y1="5" x2="18" y2="5"></line>
+            <line x1="2" y1="10" x2="18" y2="10"></line>
+            <line x1="2" y1="15" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobileMenu" class="hidden lg:hidden px-6 py-4 border-t border-white/15 space-y-2.5 text-sm font-bold text-white" style="background-color: var(--navy);">
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="#summary" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">00 · 경영진 요약</a>
+        <a href="#market" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">01 · 자본 재배치</a>
+        <a href="#swot" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">02 · SWOT 분석</a>
+        <a href="#three-c" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">03 · 3C 비교</a>
+        <a href="#pest" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">04 · PEST 분석</a>
+        <a href="#pillars" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">05 · 4대 신사업</a>
+        <a href="#roadmap" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">06 · 실행 로드맵</a>
+        <a href="#approval" class="mobile-nav-link py-1.5 hover:text-[#FDBA8C]">07 · 승인 요청</a>
+      </div>
+      <button id="mobilePrintBtn" type="button" class="w-full py-2.5 rounded-md text-xs font-extrabold mt-2 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">
+        PDF / 인쇄 출력
+      </button>
+    </div>
+
+    <!-- 상단 3px 스크롤 진행 바 -->
+    <div id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- ==================== COVER: DARK NAVY HERO (한화시스템 메인 첫 화면 스타일) ==================== -->
+  <section id="cover" class="relative min-h-[88vh] flex items-center pt-24 pb-16 overflow-hidden" style="background-color: var(--navy); color: var(--on-dark);">
+    <!-- 어두운 방산 네트워크 · 저궤도 위성 동적 텔레메트리 배경 -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1440 860" fill="none" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="radarWedgeGrad" x1="240" y1="240" x2="240" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F37321" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#F37321" stop-opacity="0.02"/>
+          </linearGradient>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#F37321" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#0A1423" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- 공간 격자 -->
+        <line x1="0" y1="200" x2="1440" y2="200" stroke="#294A70" stroke-opacity="0.22" stroke-width="1"/>
+        <line x1="0" y1="430" x2="1440" y2="430" stroke="#294A70" stroke-opacity="0.22" stroke-width="1"/>
+        <line x1="0" y1="660" x2="1440" y2="660" stroke="#294A70" stroke-opacity="0.22" stroke-width="1"/>
+        <line x1="360" y1="0" x2="360" y2="860" stroke="#294A70" stroke-opacity="0.16" stroke-width="1"/>
+        <line x1="1080" y1="0" x2="1080" y2="860" stroke="#294A70" stroke-opacity="0.16" stroke-width="1"/>
+
+        <!-- 저궤도 지구 곡률 및 흐르는 데이터 궤도 -->
+        <path d="M -120 840 Q 720 600 1560 840" stroke="#294A70" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+        <path d="M -120 870 Q 720 635 1560 870" stroke="#F37321" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="6 8" class="svg-dash-flow" fill="none"/>
+
+        <!-- 우측 다영역 방산 센서·위성 동적 네트워크 그래픽 -->
+        <g transform="translate(860, 120)">
+          <circle cx="240" cy="240" r="210" fill="url(#coreGlow)"/>
+          <circle cx="240" cy="240" r="220" stroke="#294A70" stroke-opacity="0.48" stroke-width="1.2"/>
+          <circle cx="240" cy="240" r="160" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" class="orbit-ring-spin"/>
+          <circle cx="240" cy="240" r="98" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1.2"/>
+
+          <!-- 회전하는 AESA 레이다 스캔 빔 -->
+          <g class="radar-beam-group">
+            <path d="M240 240 L240 22 A218 218 0 0 1 365 62 Z" fill="url(#radarWedgeGrad)"/>
+            <line x1="240" y1="240" x2="240" y2="22" stroke="#F37321" stroke-opacity="0.9" stroke-width="1.6"/>
+            <circle cx="240" cy="22" r="3.5" fill="#F37321"/>
+          </g>
+
+          <!-- 경사 위성 궤도 -->
+          <ellipse cx="240" cy="240" rx="215" ry="72" transform="rotate(-24 240 240)" stroke="#F37321" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="5 5" class="svg-dash-flow"/>
+
+          <!-- 흐르는 센서 연결 링크 -->
+          <line x1="240" y1="240" x2="418" y2="152" stroke="#F37321" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="4 4" class="svg-dash-flow"/>
+          <line x1="240" y1="240" x2="98" y2="335" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.1" stroke-dasharray="4 4" class="svg-dash-flow"/>
+          <line x1="240" y1="240" x2="240" y2="38" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.1" stroke-dasharray="4 4" class="svg-dash-flow"/>
+
+          <!-- 중앙 코어 & 파동 펄스 링 -->
+          <circle cx="240" cy="240" r="14" stroke="#F37321" stroke-width="1.5" fill="none" class="svg-ping-ring"/>
+          <circle cx="240" cy="240" r="14" stroke="#FFFFFF" stroke-width="1" fill="none" class="svg-ping-ring-delay"/>
+          <circle cx="240" cy="240" r="7" fill="#F37321"/>
+
+          <!-- 주요 위성·센서 노드 -->
+          <circle cx="418" cy="152" r="9" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1" fill="none" class="svg-ping-ring"/>
+          <circle cx="418" cy="152" r="5.5" fill="#FFFFFF"/>
+          <circle cx="98" cy="335" r="8" stroke="#F37321" stroke-opacity="0.7" stroke-width="1" fill="none" class="svg-ping-ring-delay"/>
+          <circle cx="98" cy="335" r="5" fill="#F37321"/>
+          <circle cx="240" cy="38" r="5" fill="#FFFFFF"/>
+
+          <!-- SMIL 궤도 주회 위성 포인트 -->
+          <g transform="rotate(-24 240 240)">
+            <circle r="4.5" fill="#FFFFFF">
+              <animateMotion dur="11s" repeatCount="indefinite" path="M 455 240 A 215 72 0 1 1 25 240 A 215 72 0 1 1 455 240"/>
+            </circle>
+          </g>
+        </g>
+
+        <!-- 원거리 위성 비콘 -->
+        <circle cx="190" cy="140" r="1.8" fill="#FFFFFF" class="live-dot"/>
+        <circle cx="520" cy="110" r="1.5" fill="#F37321" class="live-dot"/>
+        <circle cx="710" cy="245" r="1.8" fill="#FFFFFF" class="live-dot"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl space-y-6">
+        <div class="hero-enter hero-delay-1 flex flex-wrap items-center gap-3">
+          <div class="chapter-label chapter-label-dark">
+            EXECUTIVE BRIEFING · 한화시스템 신사업 TF팀
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">
+            <span class="w-1.5 h-1.5 rounded-full live-dot" style="background-color: var(--orange);"></span>
+            <span>LIVE TELEMETRY · 2026.12</span>
+          </span>
+        </div>
+
+        <h1 class="hero-enter hero-delay-2 text-3xl sm:text-5xl lg:text-[54px] font-black leading-[1.18] tracking-tight text-white">
+          글로벌 방산 패러다임 전환기,<br>
+          한화시스템 4대 전략 신사업 추진안
+        </h1>
+
+        <p class="hero-enter hero-delay-3 text-base sm:text-xl text-slate-200 leading-relaxed max-w-2xl font-normal">
+          약 3.4조 원 자산 유동화와 역대 최고 본업 수익성(방산 OPM 13.9%)을 지렛대로,
+          <strong class="text-white font-bold">‘단발성 방산 장비 제조사’</strong>에서
+          <strong class="text-white font-bold">‘글로벌 AI·우주·무인 통합 솔루션 플랫폼’</strong>으로 도약합니다.
+        </p>
+
+        <div class="hero-enter hero-delay-4 pt-2 flex flex-wrap items-center gap-3">
+          <a href="#summary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md text-sm font-extrabold transition-all hover:opacity-90" style="background-color: var(--orange); color: var(--navy);">
+            <span>경영진 요약 바로가기</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="flow-arrow-x">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </a>
+          <a href="#approval" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md text-sm font-bold border border-white/35 text-white hover:bg-white/10 transition-colors">
+            <span>의사결정 승인 안건 (3건)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 하단 핵심 4대 지표 & 메타데이터 -->
+      <div class="hero-enter hero-delay-5 mt-14 pt-8 border-t border-white/15 space-y-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-4 rounded-lg bg-white/5 border border-white/10 transition-all duration-200 hover:bg-white/10 hover:border-white/25">
+            <div class="text-xs font-semibold text-slate-300">2025 글로벌 국방비</div>
+            <div class="kpi-countup text-2xl sm:text-4xl font-black text-white mt-1 whitespace-nowrap" data-target="2.89" data-decimals="2" data-prefix="" data-suffix="조 달러">2.89조 달러</div>
+            <div class="text-xs text-slate-400 mt-1">전 세계 GDP 2.5% · 11년 연속 최고</div>
+          </div>
+          <div class="p-4 rounded-lg bg-white/5 border border-white/10 transition-all duration-200 hover:bg-white/10 hover:border-white/25">
+            <div class="text-xs font-semibold text-slate-300">9M26 계속영업 수익성</div>
+            <div class="kpi-countup text-2xl sm:text-4xl font-black text-white mt-1 whitespace-nowrap" data-target="12.79" data-decimals="2" data-prefix="OPM " data-suffix="%">OPM 12.79%</div>
+            <div class="text-xs text-slate-400 mt-1">매출 2.36조(+29.0%) · 방산 13.90%</div>
+          </div>
+          <div class="p-4 rounded-lg border transition-all duration-200 hover:-translate-y-0.5" style="background-color: rgba(243, 115, 33, 0.14); border-color: rgba(243, 115, 33, 0.55);">
+            <div class="text-xs font-bold text-[#FDBA8C]">선제 확보 투자 재원</div>
+            <div class="kpi-countup text-2xl sm:text-4xl font-black text-white mt-1 whitespace-nowrap" data-target="3.4" data-decimals="1" data-prefix="약 " data-suffix="조 원">약 3.4조 원</div>
+            <div class="text-xs text-slate-200 mt-1">오션 PRS 3.08조 + 필리 매각 3,251억</div>
+          </div>
+          <div class="p-4 rounded-lg bg-white/5 border border-white/10 transition-all duration-200 hover:bg-white/10 hover:border-white/25">
+            <div class="text-xs font-semibold text-slate-300">3Q26 말 수주잔고 경보</div>
+            <div class="kpi-countup text-2xl sm:text-4xl font-black text-white mt-1 whitespace-nowrap" data-target="8.87" data-decimals="2" data-prefix="" data-suffix="조 원">8.87조 원</div>
+            <div class="text-xs text-slate-400 mt-1">전년 말 대비 -8.1% · 국내4사 수주 -84%</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300 pt-4 border-t border-white/10">
+          <div><strong class="text-white">보고 대상:</strong> 대표이사(양기원) 및 주요 경영진</div>
+          <div><strong class="text-white">작성 주체:</strong> 한화시스템 신사업 TF팀 (팀장)</div>
+          <div><strong class="text-white">자료 기준일:</strong> 2026년 12월 14일 (공시·권위기관 검증)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 00. EXECUTIVE SUMMARY ==================== -->
+  <section id="summary" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+      <div class="reveal-item space-y-2">
+        <div class="chapter-label">00 · EXECUTIVE SUMMARY</div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+          지금이 단품 제조에서 글로벌 통합 플랫폼으로 전환할 유일한 골든 윈도우입니다
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--slate);">
+          국내 방산 4사 신규 수주 급감(-84%)과 당사 수주잔고 둔화(-8.1%)에 선제 대응하기 위해, 3.4조 원 유동화 자금을 4대 고성장 축에 조건부(Stage-Gate) 재배치합니다.
+        </p>
+      </div>
+
+      <!-- 핵심 결론 3건 -->
+      <div class="reveal-item grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="hs-card-mist hs-interactive-card p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="orange-num-badge">01</span>
+              <span class="status-badge status-contract">공시 실적</span>
+            </div>
+            <h3 class="text-lg font-extrabold" style="color: var(--ink);">역대 최고 본업 수익성과 실탄 확보</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--slate);">
+              9M26 방산 OPM 13.9%·ICT 10.2%의 현금창출력과 약 3.4조 원 비본업 유동화를 동시에 완료했습니다.
+            </p>
+          </div>
+          <div class="pt-3 border-t text-xs font-bold" style="border-color: var(--line); color: var(--orange-text);">
+            확인할 결과: PRS 정산 안전 버퍼 우선 분리 후 AA 신용등급 방어
+          </div>
+        </div>
+
+        <div class="hs-card-mist hs-interactive-card p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="orange-num-badge">02</span>
+              <span class="status-badge status-pilot">2026 신규 레퍼런스</span>
+            </div>
+            <h3 class="text-lg font-extrabold" style="color: var(--ink);">4대 고성장 시장의 검증 자산 선점</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--slate);">
+              미 리벨리온 AESA, 레오나르도 천광 MOU, KRIT 국방 AI, ADD SAR(3,350억), 30톤 USV가 2026년 모두 실체화되었습니다.
+            </p>
+          </div>
+          <div class="pt-3 border-t text-xs font-bold" style="border-color: var(--line); color: var(--orange-text);">
+            확인할 결과: 2027년 1차 납품·UMAA 인증·파일럿 본계약 전환
+          </div>
+        </div>
+
+        <div class="hs-card-mist hs-interactive-card p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="orange-num-badge">03</span>
+              <span class="status-badge status-verify">수익 모델 전환</span>
+            </div>
+            <h3 class="text-lg font-extrabold" style="color: var(--ink);">구독(ARR·DaaS)·SaaS 중심 리레이팅</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--slate);">
+              장비 단품 판매에서 북미 B2B 대드론 구독, K-래티스 연간 SW, 궤도 엣지 SAR 구독, 선체 제외 SW 키트로 진화합니다.
+            </p>
+          </div>
+          <div class="pt-3 border-t text-xs font-bold" style="border-color: var(--line); color: var(--orange-text);">
+            확인할 결과: 반복 매출 비중 확대 및 EU·사우디 현지화 장벽 돌파
+          </div>
+        </div>
+      </div>
+
+      <!-- 2컬럼 인포그래픽: 4분면 매트릭스 + 시장 성장률(CAGR) 가로 막대 차트 -->
+      <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 4분면 매트릭스 SVG -->
+        <div class="lg:col-span-6 hs-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--line);">
+            <h3 class="text-base font-extrabold" style="color: var(--ink);">4대 전략 신사업 포트폴리오 매트릭스</h3>
+            <span class="text-xs font-semibold" style="color: var(--slate);">노드 클릭 시 상세 이동</span>
+          </div>
+
+          <div class="w-full aspect-[4/3] max-h-[360px]">
+            <svg viewBox="0 0 480 350" class="w-full h-full select-none" role="img" aria-label="한화시스템 4대 전략 신사업 포트폴리오 매트릭스">
+              <!-- 사분면 배경 -->
+              <rect x="60" y="20" width="195" height="140" fill="#F4F6F8" stroke="#D7DDE4" stroke-width="1"/>
+              <rect x="255" y="20" width="195" height="140" fill="#FDEDE3" stroke="#F37321" stroke-width="1.2"/>
+              <rect x="60" y="160" width="195" height="140" fill="#FFFFFF" stroke="#D7DDE4" stroke-width="1"/>
+              <rect x="255" y="160" width="195" height="140" fill="#F4F6F8" stroke="#D7DDE4" stroke-width="1"/>
+
+              <!-- 사분면 라벨 -->
+              <text x="72" y="38" font-size="10" font-weight="700" fill="#5B6471">선제적 기술·파트너 확보</text>
+              <text x="440" y="38" font-size="10.5" font-weight="800" fill="#99400B" text-anchor="end">핵심 승부처 · 즉시 스케일업</text>
+              <text x="72" y="290" font-size="10" font-weight="700" fill="#94A3B8">선택적 모니터링</text>
+              <text x="440" y="290" font-size="10" font-weight="700" fill="#5B6471" text-anchor="end">안정적 캐시카우 확장</text>
+
+              <!-- 축선 -->
+              <line x1="60" y1="300" x2="450" y2="300" stroke="#0A1423" stroke-width="1.5"/>
+              <line x1="60" y1="20" x2="60" y2="300" stroke="#0A1423" stroke-width="1.5"/>
+
+              <!-- 축 제목 -->
+              <text x="255" y="334" font-size="11" font-weight="800" fill="#282828" text-anchor="middle">당사 자산·기술 준비도 (낮음 → 높음)</text>
+              <text x="20" y="160" font-size="11" font-weight="800" fill="#282828" text-anchor="middle" transform="rotate(-90 20 160)">글로벌 시장 성장성 (보통 → 폭발적)</text>
+
+              <!-- 04. UMAA 자율 해양 -->
+              <g class="matrix-node cursor-pointer" onclick="focusPillar('pillar4')">
+                <circle cx="324" cy="56" r="19" fill="#294A70" fill-opacity="0.14"/>
+                <circle cx="324" cy="56" r="12" fill="#294A70"/>
+                <text x="324" y="60" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">04</text>
+                <text x="324" y="86" font-size="11" font-weight="700" fill="#0A1423" text-anchor="middle">UMAA 자율 해양 (30.0%)</text>
+              </g>
+
+              <!-- 02. K-래티스 AI OS -->
+              <g class="matrix-node cursor-pointer" onclick="focusPillar('pillar2')">
+                <circle cx="294" cy="112" r="19" fill="#294A70" fill-opacity="0.14"/>
+                <circle cx="294" cy="112" r="12" fill="#294A70"/>
+                <text x="294" y="116" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">02</text>
+                <text x="294" y="142" font-size="11" font-weight="700" fill="#0A1423" text-anchor="middle">K-래티스 AI OS</text>
+              </g>
+
+              <!-- 01. 민·군 대드론 (최우선 실행: 단일 오렌지 펄스 하이라이트) -->
+              <g class="matrix-node cursor-pointer" onclick="focusPillar('pillar1')">
+                <circle cx="394" cy="116" r="14" stroke="#F37321" stroke-width="1.5" fill="none" class="svg-ping-ring"/>
+                <circle cx="394" cy="116" r="22" fill="#F37321" fill-opacity="0.22"/>
+                <circle cx="394" cy="116" r="13" fill="#F37321"/>
+                <text x="394" y="120" font-size="11" font-weight="900" fill="#0A1423" text-anchor="middle">01</text>
+                <text x="394" y="148" font-size="11" font-weight="800" fill="#99400B" text-anchor="middle">민·군 대드론 (15.5%)</text>
+              </g>
+
+              <!-- 03. 궤도 엣지 AI SAR -->
+              <g class="matrix-node cursor-pointer" onclick="focusPillar('pillar3')">
+                <circle cx="364" cy="186" r="19" fill="#294A70" fill-opacity="0.14"/>
+                <circle cx="364" cy="186" r="12" fill="#294A70"/>
+                <text x="364" y="190" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">03</text>
+                <text x="364" y="216" font-size="11" font-weight="700" fill="#0A1423" text-anchor="middle">궤도 엣지 SAR (DaaS)</text>
+              </g>
+            </svg>
+          </div>
+          <p class="text-xs pt-3 border-t" style="border-color: var(--line); color: var(--slate);">
+            기준: 2026년 12월 당사 실물·계약 확보 현황과 글로벌 시장조사기관 전망치 결합 (TF 평가)
+          </p>
+        </div>
+
+        <!-- 우측: 세부 시장 성장률(CAGR) 가로 막대 차트 -->
+        <div class="lg:col-span-6 hs-card p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b" style="border-color: var(--line);">
+            <h3 class="text-base font-extrabold" style="color: var(--ink);">글로벌 방산 세부 시장 연평균 성장률(CAGR) 비교</h3>
+            <span class="text-xs font-semibold" style="color: var(--slate);">단위: % · 0 기준 가로 막대</span>
+          </div>
+          <div class="relative w-full h-72">
+            <canvas id="cagrChart"></canvas>
+          </div>
+          <p class="text-xs pt-3 border-t leading-relaxed" style="border-color: var(--line); color: var(--slate);">
+            <strong style="color: var(--orange-text);">핵심 시사점:</strong> 전통 지상 플랫폼(3~6%) 대비 해군 USV(30.0%)·자율해양(15.6%)·대드론(15.5%)이 3~5배 빠르게 팽창 중 (FMI·GMI·M&amp;M 2026 전망)
+          </p>
+        </div>
+      </div>
+
+      <!-- 4대 전략 신사업 총괄 비교표 -->
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="px-6 py-4 flex items-center justify-between border-b" style="background-color: var(--mist); border-color: var(--line);">
+          <h3 class="text-base font-extrabold" style="color: var(--ink);">한화시스템 4대 전략 신사업 포트폴리오 총괄표</h3>
+          <span class="text-xs font-semibold" style="color: var(--slate);">행 클릭 시 상세 아키텍처로 이동</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="text-white" style="background-color: var(--navy);">
+                <th class="py-3.5 px-4 font-bold whitespace-nowrap">구분</th>
+                <th class="py-3.5 px-4 font-bold">제안 신사업명</th>
+                <th class="py-3.5 px-4 font-bold">글로벌 성장성 (CAGR)</th>
+                <th class="py-3.5 px-4 font-bold">당사 확보 핵심 기반 (상태)</th>
+                <th class="py-3.5 px-4 font-bold">수익 모델 전환</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr class="hover:bg-[#F4F6F8] cursor-pointer transition-colors" onclick="focusPillar('pillar1')">
+                <td class="py-4 px-4 whitespace-nowrap"><span class="orange-num-badge">01</span></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">민·군 통합 대드론(C-UAS) 풀스택</td>
+                <td class="py-4 px-4">C-UAS <strong style="color: var(--orange-text);">15.5%</strong> (26~35)<br><span class="text-xs" style="color: var(--slate);">NATO 400억 달러 공약</span></td>
+                <td class="py-4 px-4">美 리벨리온 AESA <span class="status-badge status-pilot">파일럿</span><br>伊 레오나르도 천광 <span class="status-badge status-verify">MOU</span></td>
+                <td class="py-4 px-4">장비 단품 → <strong>북미 AI 데이터센터·에너지 + 군 기지 구독형 관제(ARR)</strong></td>
+              </tr>
+              <tr class="hover:bg-[#F4F6F8] cursor-pointer transition-colors" onclick="focusPillar('pillar2')">
+                <td class="py-4 px-4 whitespace-nowrap"><span class="orange-num-badge">02</span></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">‘K-래티스’ 주권형 국방 AI 전장 OS</td>
+                <td class="py-4 px-4">방산 VC <strong style="color: var(--blue);">271억 달러</strong> (9M26)<br><span class="text-xs" style="color: var(--slate);">안두릴 $61B · 헬싱 $18B</span></td>
+                <td class="py-4 px-4">KRIT 국방 AI(250억) <span class="status-badge status-contract">본계약</span><br>CMMI Lv5 7회 연속</td>
+                <td class="py-4 px-4">일회성 SI → <strong>비미국 동맹국 소버린 AI OS 번들 + 연간 SaaS</strong></td>
+              </tr>
+              <tr class="hover:bg-[#F4F6F8] cursor-pointer transition-colors" onclick="focusPillar('pillar3')">
+                <td class="py-4 px-4 whitespace-nowrap"><span class="orange-num-badge">03</span></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">궤도 엣지 AI VLEO SAR 정찰 구독</td>
+                <td class="py-4 px-4">우주 군사화 <strong style="color: var(--blue);">7.5~9.0%</strong><br><span class="text-xs" style="color: var(--slate);">28년 1,210억 달러 · 아태 9.4%</span></td>
+                <td class="py-4 px-4">ADD SAR(3,350억) <span class="status-badge status-contract">본계약</span><br>제주우주센터(연 100기)</td>
+                <td class="py-4 px-4">정부 제조 → <strong>온보드 AI 표적 식별 + 실시간 정찰 구독(DaaS)</strong></td>
+              </tr>
+              <tr class="hover:bg-[#F4F6F8] cursor-pointer transition-colors" onclick="focusPillar('pillar4')">
+                <td class="py-4 px-4 whitespace-nowrap"><span class="orange-num-badge">04</span></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">UMAA 표준 자율 해양 유·무인 복합</td>
+                <td class="py-4 px-4">해군 USV <strong style="color: var(--orange-text);">30.0%</strong> ($2B→$27.6B)<br><span class="text-xs" style="color: var(--slate);">ANV 15.6% (26~36)</span></td>
+                <td class="py-4 px-4">30톤 USV 진수 · 해령 <span class="status-badge status-verify">UMAA 검증</span><br>필리조선소 LSM 진입</td>
+                <td class="py-4 px-4">국내 CMS → <strong>미·중동·아태 현지 야드 연계 자율운항 SW 키트</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION DIVIDER 01 ==================== -->
+  <section class="relative overflow-hidden py-12 sm:py-16" style="background-color: var(--navy); color: var(--on-dark);">
+    <div class="divider-scan-bar" aria-hidden="true"></div>
+    <div class="reveal-item max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-3">
+        <div class="chapter-label chapter-label-dark">PART 01 · ENVIRONMENT &amp; CAPITAL</div>
+        <h2 class="text-2xl sm:text-4xl font-black leading-tight text-white">
+          시장 구조 변화와<br>3.4조 원 자본 재배치
+        </h2>
+        <p class="text-sm text-slate-300">
+          비대칭 소모전, 소프트웨어 정의 국방(SDD), 조달 블록화라는 3대 변곡점 위에서 한화시스템의 본업 수익성과 유동화 실탄을 정교하게 연결합니다.
+        </p>
+      </div>
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-lg p-5 space-y-2 transition-transform duration-200 hover:-translate-y-1" style="color: var(--ink);">
+          <div class="text-sm font-black" style="color: var(--orange-text);">01 · 비용교환비 위기</div>
+          <p class="text-xs leading-relaxed" style="color: var(--slate);">5만 달러 드론 vs 300만 달러 요격탄 → 저비용 레이저·USV·대드론 폭발</p>
+        </div>
+        <div class="bg-white rounded-lg p-5 space-y-2 transition-transform duration-200 hover:-translate-y-1" style="color: var(--ink);">
+          <div class="text-sm font-black" style="color: var(--orange-text);">02 · SDD 자본 이동</div>
+          <p class="text-xs leading-relaxed" style="color: var(--slate);">9M26 방산 VC 271억 달러(1.9배)가 AI 전장 OS와 자율 플랫폼으로 집중</p>
+        </div>
+        <div class="bg-white rounded-lg p-5 space-y-2 transition-transform duration-200 hover:-translate-y-1" style="color: var(--ink);">
+          <div class="text-sm font-black" style="color: var(--orange-text);">03 · 조달 블록화</div>
+          <p class="text-xs leading-relaxed" style="color: var(--slate);">EU EDIP 역내 65% · 사우디 50% 현지화 → 합작·SW 키트 수출 필수</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01. MARKET & CAPITAL REALLOCATION ==================== -->
+  <section id="market" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="chapter-label">01 · MARKET &amp; FINANCIAL FOUNDATION</div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+            본업 고수익성(OPM 13.9%)과 3.4조 원 유동화 자본 재배치
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="status-badge status-contract">NATO AQAP-2110 (26.11)</span>
+          <span class="status-badge status-contract">CMMI Lv5 7회 연속 (26.08)</span>
+          <span class="status-badge status-verify">신용등급 AA (안정적)</span>
+        </div>
+      </div>
+
+      <!-- 3.4조 원 자본 재배치 흐름도 -->
+      <div class="reveal-item hs-card-mist p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--line);">
+          <h3 class="text-base sm:text-lg font-extrabold" style="color: var(--ink);">비본업 유동화 → 재무 가드레일 → 4대 신사업 Stage-Gate 투자 흐름</h3>
+          <span class="status-badge status-contract">2026.12 공시·IR 기준</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+          <!-- 단계 1 -->
+          <div class="lg:col-span-3 hs-card hs-interactive-card p-5 space-y-3">
+            <div class="text-xs font-extrabold" style="color: var(--blue);">01 · 비본업 정리 및 실탄 확보</div>
+            <div class="p-3 rounded-md border-l-4" style="background-color: var(--mist); border-color: var(--blue);">
+              <div class="text-xs" style="color: var(--slate);">한화오션 지분 전량 유동화</div>
+              <div class="text-lg font-black mt-0.5" style="color: var(--navy);">PRS 약 3.08조 원</div>
+            </div>
+            <div class="p-3 rounded-md border-l-4" style="background-color: var(--mist); border-color: var(--slate);">
+              <div class="text-xs" style="color: var(--slate);">美 필리조선소 60% 매각</div>
+              <div class="text-lg font-black mt-0.5" style="color: var(--navy);">약 3,251억 원</div>
+            </div>
+            <p class="text-xs" style="color: var(--slate);">· 오버에어 UAM(약 1,400억 전액 손상)·원웹 정리로 적자 요인 차단</p>
+          </div>
+
+          <!-- 화살표 -->
+          <div class="lg:col-span-1 flex items-center justify-center">
+            <svg class="hidden lg:block flow-arrow-x" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#294A70" stroke-width="2">
+              <line x1="2" y1="14" x2="23" y2="14"></line><polyline points="17,8 23,14 17,20"></polyline>
+            </svg>
+            <svg class="lg:hidden flow-arrow-y" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#294A70" stroke-width="2">
+              <line x1="12" y1="2" x2="12" y2="20"></line><polyline points="6,14 12,20 18,14"></polyline>
+            </svg>
+          </div>
+
+          <!-- 단계 2 (네이비 가드레일) -->
+          <div class="lg:col-span-3 hs-navy-panel p-5 space-y-3 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1">
+            <div class="space-y-3">
+              <div class="text-xs font-extrabold text-[#FDBA8C]">02 · 본업 캐시카우 &amp; 재무 가드레일</div>
+              <div class="p-3 rounded-md bg-white/10 space-y-1.5">
+                <div class="text-[11px] text-slate-300">9M26 계속영업 수익성</div>
+                <div class="flex justify-between text-xs"><span>방산 (1.79조)</span><strong class="text-white">OPM 13.90%</strong></div>
+                <div class="flex justify-between text-xs"><span>ICT (0.57조)</span><strong class="text-white">OPM 10.17%</strong></div>
+              </div>
+            </div>
+            <div class="p-3 rounded-md" style="background-color: var(--orange); color: var(--navy);">
+              <div class="text-xs font-black">PRS 정산 안전 버퍼 우선 분리</div>
+              <p class="text-[11px] font-semibold mt-0.5">주가 변동 정산 유출 방어 및 AA 신용등급 수호</p>
+            </div>
+          </div>
+
+          <!-- 화살표 -->
+          <div class="lg:col-span-1 flex flex-col items-center justify-center gap-1">
+            <svg class="hidden lg:block flow-arrow-x" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#F37321" stroke-width="2">
+              <line x1="2" y1="14" x2="23" y2="14"></line><polyline points="17,8 23,14 17,20"></polyline>
+            </svg>
+            <svg class="lg:hidden flow-arrow-y" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F37321" stroke-width="2">
+              <line x1="12" y1="2" x2="12" y2="20"></line><polyline points="6,14 12,20 18,14"></polyline>
+            </svg>
+            <span class="text-[10px] font-extrabold text-center live-dot" style="color: var(--orange-text);">STAGE-GATE</span>
+          </div>
+
+          <!-- 단계 3 -->
+          <div class="lg:col-span-3 hs-card hs-interactive-card p-5 space-y-2.5 flex flex-col justify-between">
+            <div class="text-xs font-extrabold" style="color: var(--orange-text);">03 · 4대 신사업 조건부 집행</div>
+            <div class="space-y-2 text-xs">
+              <div class="p-2.5 rounded border flex justify-between items-center" style="border-color: var(--line); background-color: var(--mist);">
+                <span class="font-bold">01. 민·군 대드론(C-UAS)</span>
+                <span class="font-bold" style="color: var(--orange-text);">단기 회수</span>
+              </div>
+              <div class="p-2.5 rounded border flex justify-between items-center" style="border-color: var(--line); background-color: var(--mist);">
+                <span class="font-bold">02. K-래티스 AI OS</span>
+                <span class="font-bold" style="color: var(--blue);">SaaS 전환</span>
+              </div>
+              <div class="p-2.5 rounded border flex justify-between items-center" style="border-color: var(--line); background-color: var(--mist);">
+                <span class="font-bold">03. 궤도 엣지 AI SAR</span>
+                <span class="font-bold" style="color: var(--blue);">공동 투자</span>
+              </div>
+              <div class="p-2.5 rounded border flex justify-between items-center" style="border-color: var(--line); background-color: var(--mist);">
+                <span class="font-bold">04. UMAA 자율 해양</span>
+                <span class="font-bold" style="color: var(--orange-text);">SW 경량화</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.4조 원 자본 배분 시뮬레이터 (TF 시뮬레이션 가정 명시) -->
+      <div class="reveal-item hs-card p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--line);">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-extrabold" style="color: var(--ink);">PRS 안전 버퍼 시나리오별 자본 배분 시뮬레이터 (약 3.40조 원 기준)</h3>
+              <span class="status-badge status-verify">TF 가정 시뮬레이션</span>
+            </div>
+            <p class="text-xs mt-1" style="color: var(--slate);">유동화 재원의 일괄 집행을 차단하고, PRS 안전 버퍼 비율에 따른 Stage-Gate 투자 한도를 비교합니다.</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-2">
+            <button type="button" data-cap="conservative" class="cap-preset-btn hs-tab-btn">보수적 (버퍼 40%)</button>
+            <button type="button" data-cap="balanced" class="cap-preset-btn hs-tab-btn is-active">TF 권고안 (버퍼 30%)</button>
+            <button type="button" data-cap="growth" class="cap-preset-btn hs-tab-btn">공격 확장 (버퍼 20%)</button>
+          </div>
+        </div>
+
+        <!-- 100% 스택 바 -->
+        <div class="w-full h-9 rounded-md overflow-hidden flex text-xs font-extrabold border" style="border-color: var(--line);">
+          <div id="capSegBuffer" class="h-full flex items-center justify-center text-white transition-all duration-300 truncate px-2" style="width: 30%; background-color: var(--navy);">
+            PRS 버퍼 30%
+          </div>
+          <div id="capSegShort" class="h-full flex items-center justify-center transition-all duration-300 truncate px-2" style="width: 45%; background-color: var(--orange); color: var(--navy);">
+            단기 회수 3축 (C-UAS·AI·USV) 45%
+          </div>
+          <div id="capSegSpace" class="h-full flex items-center justify-center text-white transition-all duration-300 truncate px-2" style="width: 25%; background-color: var(--blue);">
+            우주 DaaS 25%
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-lg border" style="border-color: var(--line); background-color: var(--mist);">
+            <div class="text-xs font-bold" style="color: var(--slate);">01 · PRS 정산 안전 버퍼 (고유동성)</div>
+            <div id="capValBuffer" class="text-2xl font-black mt-1" style="color: var(--navy);">1.02조 원 (30%)</div>
+            <p class="text-xs mt-1" style="color: var(--slate);">한화오션 주가 변동 정산 방어 및 신용등급 AA 유지</p>
+          </div>
+          <div class="p-4 rounded-lg border" style="border-color: #F6C5A4; background-color: var(--orange-tint);">
+            <div class="text-xs font-bold" style="color: var(--orange-text);">02 · 단기 회수 3축 (1~3년)</div>
+            <div id="capValShort" class="text-2xl font-black mt-1" style="color: var(--navy);">1.53조 원 (45%)</div>
+            <p class="text-xs mt-1" style="color: var(--orange-text);">대드론 양산·K-래티스 SW·UMAA 인증 (조건부 집행)</p>
+          </div>
+          <div class="p-4 rounded-lg border" style="border-color: var(--line); background-color: var(--mist);">
+            <div class="text-xs font-bold" style="color: var(--blue);">03 · 궤도 엣지 SAR + 외부 공동투자</div>
+            <div id="capValSpace" class="text-2xl font-black mt-1" style="color: var(--navy);">0.85조 원 (25%)</div>
+            <p class="text-xs mt-1" style="color: var(--slate);">정부 매칭·글로벌 SI 공동투자로 단독 CapEx 분산</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. SWOT ANALYSIS (좌측 8열 2×2 + 우측 4열 네이비 판단 상자) ==================== -->
+  <section id="swot" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="chapter-label">02 · SWOT ANALYSIS</div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+            검증된 방산전자 강점으로 수주 둔화와 블록화 장벽을 돌파합니다
+          </h2>
+          <p class="text-sm" style="color: var(--slate);">
+            우측 네이비 판단 상자의 전략(SO·WO·ST·WT)을 클릭하면 근거가 되는 SWOT 사분면이 자동 강조됩니다.
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap gap-1.5">
+          <button type="button" data-cross="reset" class="cross-swot-btn hs-tab-btn is-active">전체 보기</button>
+          <button type="button" data-cross="SO" class="cross-swot-btn hs-tab-btn">SO (공격)</button>
+          <button type="button" data-cross="WO" class="cross-swot-btn hs-tab-btn">WO (전환)</button>
+          <button type="button" data-cross="ST" class="cross-swot-btn hs-tab-btn">ST (돌파)</button>
+          <button type="button" data-cross="WT" class="cross-swot-btn hs-tab-btn">WT (방어)</button>
+        </div>
+      </div>
+
+      <!-- 왼쪽 8열 2×2 매트릭스 + 오른쪽 4열 진한 네이비 판단 상자 -->
+      <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- S -->
+          <div id="swot-S" class="swot-cell hs-card p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--line);">
+              <span class="text-sm font-black" style="color: var(--blue);">S · 내부 강점 (Strengths)</span>
+              <span class="status-badge status-contract">검증 자산</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-2 leading-relaxed" style="color: var(--ink);">
+              <li>• 국내 유일 육·해·공·우주 방산전자 풀라인업 (AESA·MFR·CMS·SAR·천광) 및 구미·제주(연 100기) 양산 인프라</li>
+              <li>• 역대 최고 본업 수익성(9M26 방산 OPM 13.9%), 약 3.4조 원 유동화 실탄, NATO AQAP-2110·CMMI Lv5 인증</li>
+            </ul>
+          </div>
+
+          <!-- W -->
+          <div id="swot-W" class="swot-cell hs-card p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--line);">
+              <span class="text-sm font-black" style="color: var(--slate);">W · 내부 약점 (Weaknesses)</span>
+              <span class="status-badge status-verify">관리 과제</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-2 leading-relaxed" style="color: var(--ink);">
+              <li>• 3Q26 수주잔고 8.87조 원(전년 말 9.65조 대비 -8.1%) 및 포스트 2028 대형 수출 파이프라인 보강 필요</li>
+              <li>• 한화오션 PRS(약 3.08조) 단기차입금 인식·주가 정산 부담 및 과거 비본업(UAM·조선) 손실 이력</li>
+            </ul>
+          </div>
+
+          <!-- O -->
+          <div id="swot-O" class="swot-cell hs-card p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--line);">
+              <span class="text-sm font-black" style="color: var(--orange-text);">O · 외부 기회 (Opportunities)</span>
+              <span class="status-badge status-pilot">고성장 포켓</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-2 leading-relaxed" style="color: var(--ink);">
+              <li>• 해군 USV(30.0%)·대드론(15.5%)·방위우주($71.8B→$121B) 폭발 및 비미국 소버린 AI OS 공백</li>
+              <li>• 한화디펜스USA 필리조선소의 미 해군 LSM 진입 및 한·EU IRIS² 협정으로 우군 채널·유럽 통로 확보</li>
+            </ul>
+          </div>
+
+          <!-- T -->
+          <div id="swot-T" class="swot-cell hs-card p-5 space-y-3">
+            <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--line);">
+              <span class="text-sm font-black" style="color: var(--slate);">T · 외부 위협 (Threats)</span>
+              <span class="status-badge status-verify">선제 방어</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-2 leading-relaxed" style="color: var(--ink);">
+              <li>• 국내 방산 4사 신규 수주 -84% 급감, EU EDIP 역내 부품 65% 의무화, 사우디 50% 현지화 장벽</li>
+              <li>• 중국 희토류·자석 통제, 레거시 반도체 연 62만 종+ 단종, 글로벌 프라임·방산 테크(안두릴·스페이스X) 공세</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 우측 4열: 진한 네이비 판단 상자 -->
+        <div class="lg:col-span-4 hs-navy-panel p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="pb-3 border-b border-white/15">
+              <div class="text-xs font-extrabold text-[#FDBA8C]">STRATEGIC JUDGMENT · 판단 상자</div>
+              <h3 class="text-lg font-black text-white mt-1">Cross-SWOT 4대 실행 전략</h3>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <button type="button" onclick="highlightCrossSwot('SO')" class="w-full text-left p-3 rounded-md bg-white/10 hover:bg-white/15 transition-colors border border-white/10 cursor-pointer">
+                <div class="font-extrabold text-[#FDBA8C]">SO (공격 확장) · 4대 신사업 전면 추진</div>
+                <p class="text-slate-200 mt-1">확보한 AESA·천광·KCCS·제주우주·30톤 USV 자산을 고성장 시장에 즉각 투입</p>
+              </button>
+              <button type="button" onclick="highlightCrossSwot('WO')" class="w-full text-left p-3 rounded-md bg-white/10 hover:bg-white/15 transition-colors border border-white/10 cursor-pointer">
+                <div class="font-extrabold text-white">WO (체질 전환) · 구독화 + 재무 가드레일</div>
+                <p class="text-slate-300 mt-1">PRS 안전 버퍼 분리 + Stage-Gate 집행으로 ARR·SaaS·DaaS 반복 매출 전환</p>
+              </button>
+              <button type="button" onclick="highlightCrossSwot('ST')" class="w-full text-left p-3 rounded-md bg-white/10 hover:bg-white/15 transition-colors border border-white/10 cursor-pointer">
+                <div class="font-extrabold text-white">ST (장벽 돌파) · 현지 합작 + SW 키트</div>
+                <p class="text-slate-300 mt-1">레오나르도·필리조선소·SAMI와 합작·선체 제외 SW 수출로 블록화 우회</p>
+              </button>
+              <button type="button" onclick="highlightCrossSwot('WT')" class="w-full text-left p-3 rounded-md bg-white/10 hover:bg-white/15 transition-colors border border-white/10 cursor-pointer">
+                <div class="font-extrabold text-white">WT (리스크 차단) · 과잉 투자 방지</div>
+                <p class="text-slate-300 mt-1">범용 우주 데이터센터 선투자 차단, 탈중국 BOM 이원화, 인간 승인 AI 표준화</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/15 text-xs font-bold text-[#FDBA8C]">
+            결론: 우선 검증(대드론·USV) → 조건부 확대(K-래티스·우주 DaaS)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 3C COMPARISON (전체 폭 5열 비교표, 마지막 열 오렌지 틴트) ==================== -->
+  <section id="three-c" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+      <div class="reveal-item space-y-2">
+        <div class="chapter-label">03 · 3C COMPETITIVE ANALYSIS</div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+          글로벌 프라임과 방산 테크 사이의 ‘주권형 풀스택’ 공백을 선점합니다
+        </h2>
+        <p class="text-sm" style="color: var(--slate);">
+          4대 신사업별 고객의 구매 과제, 경쟁 대안, 한화시스템의 검증 근거와 2027년 첫 검증 지표를 일대일로 대조했습니다.
+        </p>
+      </div>
+
+      <!-- 3C 요약 카드 -->
+      <div class="reveal-item grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="hs-card-mist hs-interactive-card p-5 space-y-2">
+          <div class="text-xs font-extrabold" style="color: var(--blue);">CUSTOMER · 고객의 핵심 과제</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink);">
+            <strong>국방:</strong> 미국 ITAR·데이터 종속을 피하려는 중동·동유럽·아태 소버린 AI·정찰 수요<br>
+            <strong>민간:</strong> 북미 AI 데이터센터·정유 인프라의 저비용 상시 대드론 방호
+          </p>
+        </div>
+        <div class="hs-card-mist hs-interactive-card p-5 space-y-2">
+          <div class="text-xs font-extrabold" style="color: var(--slate);">COMPETITOR · 경쟁 양극화의 공백</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink);">
+            <strong>글로벌 프라임(RTX·LM):</strong> 고단가·긴 납기·ITAR 제약<br>
+            <strong>방산 테크(안두릴·팔란티어):</strong> 비미국 주권 우려 및 다영역 실물 센서 기반 한계
+          </p>
+        </div>
+        <div class="hs-card hs-interactive-card p-5 space-y-2 border-l-4" style="border-left-color: var(--orange);">
+          <div class="text-xs font-extrabold" style="color: var(--orange-text);">COMPANY · 한화시스템 차별화</div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink);">
+            국내 유일 육·해·공·우주 실물 센서 + 구미·제주 양산력 + NATO AQAP-2110 인증 + 한화 방산 3사·필리조선소 패키지
+          </p>
+        </div>
+      </div>
+
+      <!-- 3C 전체 폭 5열 비교표 (마지막 열만 연한 오렌지 #FDEDE3) -->
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr style="background-color: var(--navy); color: #FFFFFF;">
+                <th class="py-3.5 px-4 font-bold w-[15%]">사업 영역</th>
+                <th class="py-3.5 px-4 font-bold w-[22%]">고객과 구매 과제 (Customer)</th>
+                <th class="py-3.5 px-4 font-bold w-[21%]">경쟁 대안 (Competitor)</th>
+                <th class="py-3.5 px-4 font-bold w-[22%]">자사 검증 근거 (Company)</th>
+                <th class="py-3.5 px-4 font-extrabold w-[20%]" style="background-color: var(--orange); color: var(--navy);">2027 첫 검증 지표 (Gate)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">01. 민·군 대드론<br><span class="text-xs font-normal" style="color: var(--slate);">(C-UAS 풀스택)</span></td>
+                <td class="py-4 px-4">북미 AI 데이터센터·정유 인프라 및 NATO 군 기지의 저비용 드론 방호</td>
+                <td class="py-4 px-4" style="color: var(--slate);">이스라엘 아이언 빔·영국 드래곤파이어 (고단가·초기 양산 제약)</td>
+                <td class="py-4 px-4">美 리벨리온 AESA 파일럿(26.11), 伊 레오나르도 천광 MOU(26.12)</td>
+                <td class="py-4 px-4 font-bold" style="background-color: var(--orange-tint); color: var(--orange-text);">리벨리온 납품·본양산 전환 및 천광 50kW 시제품 검증</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">02. K-래티스<br><span class="text-xs font-normal" style="color: var(--slate);">(국방 AI OS)</span></td>
+                <td class="py-4 px-4">중동·동유럽·아태 동맹국의 탈ITAR 폐쇄망 지휘통제·데이터 주권 확보</td>
+                <td class="py-4 px-4" style="color: var(--slate);">팔란티어 MSS·안두릴 Lattice (미국 종속 및 ITAR 통제 우려)</td>
+                <td class="py-4 px-4">KRIT 국방 초거대 AI(250억) 본계약(26.12), CMMI Lv5 7회 연속</td>
+                <td class="py-4 px-4 font-bold" style="background-color: var(--orange-tint); color: var(--orange-text);">KCCS 1차 폐쇄망 아키텍처 확정 및 인간 승인 감사 로그 실증</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">03. 궤도 엣지 SAR<br><span class="text-xs font-normal" style="color: var(--slate);">(Space DaaS)</span></td>
+                <td class="py-4 px-4">자체 정찰위성 부족 국가·해양 기업의 1~2분 내 실시간 표적 판독 수요</td>
+                <td class="py-4 px-4" style="color: var(--slate);">스페이스X Starshield·ICEYE (미국 독점 또는 단순 영상 납품)</td>
+                <td class="py-4 px-4">제주우주센터(연 100기), ADD SAR 3,350억 본계약, 한·EU IRIS²</td>
+                <td class="py-4 px-4 font-bold" style="background-color: var(--orange-tint); color: var(--orange-text);">온보드 AI 프로세서 지상·궤도 실증 및 앵커 고객 DaaS 의향 확보</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);">04. UMAA 해양<br><span class="text-xs font-normal" style="color: var(--slate);">(USV + CMS)</span></td>
+                <td class="py-4 px-4">미 해군 골든 플리트·중동 항로 방호용 유·무인 하이브리드 함대 구축</td>
+                <td class="py-4 px-4" style="color: var(--slate);">사로닉·안두릴 Ghost Shark·유럽 조선소 (선체 건조 병목)</td>
+                <td class="py-4 px-4">30톤 전투 USV 진수(26.07), 해령 UMAA 검증, 필리조선소 LSM</td>
+                <td class="py-4 px-4 font-bold" style="background-color: var(--orange-tint); color: var(--orange-text);">미 해군 UMAA 표준 호환성 인증 완료 및 자율운항 키트 시연</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3.5 text-xs font-extrabold border-t" style="background-color: var(--orange-tint); border-color: #F6C5A4; color: var(--orange-text);">
+          첫 유료 실증 선정 기준: 2027년 내 고객 파일럿·표준 인증(UMAA·AESA 납품)이 확인되는 대드론·자율해양을 최우선 스케일업
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. PEST ANALYSIS (3열 표 + 시나리오 레이더) ==================== -->
+  <section id="pest" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+      <div class="reveal-item flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="chapter-label">04 · PEST MACRO ENVIRONMENT</div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+            거시환경 변화와 시나리오별 심의 확보 자료
+          </h2>
+          <p class="text-sm" style="color: var(--slate);">
+            시나리오 버튼을 전환해 지정학·보호무역 강도에 따른 PEST 영향도 변화와 우선 대응 지침을 점검합니다.
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap gap-2">
+          <button type="button" data-pest="base" class="pest-scn-btn hs-tab-btn is-active">기본 (2026 기준)</button>
+          <button type="button" data-pest="escalation" class="pest-scn-btn hs-tab-btn">지정학 격화</button>
+          <button type="button" data-pest="protectionism" class="pest-scn-btn hs-tab-btn">블록 보호무역</button>
+        </div>
+      </div>
+
+      <!-- 상단: PEST 레이더 차트 + 시나리오 브리핑 -->
+      <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 hs-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--line);">
+            <h3 class="text-sm font-extrabold" style="color: var(--ink);">PEST 영향도 레이더 (TF 정성 시뮬레이션)</h3>
+            <span id="pestScnTag" class="status-badge status-pilot">4대 축 균형 대응</span>
+          </div>
+          <div class="relative w-full h-56">
+            <canvas id="pestRadarChart"></canvas>
+          </div>
+          <p class="text-[11px] pt-2 border-t" style="border-color: var(--line); color: var(--slate);">
+            * 점수(0~100)는 공개 팩트 기반 시나리오 스트레스 테스트용 TF 가정치입니다.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 hs-navy-panel p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold text-[#FDBA8C]">SCENARIO DIRECTIVE · 시나리오별 전략 지침</div>
+            <h3 id="pestScnTitle" class="text-lg sm:text-xl font-black text-white">
+              기본 시나리오 (2026 기준): 재무장·SDD·블록화 3중 전환 동시 대응
+            </h3>
+            <p id="pestScnSummary" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              사상 최대 글로벌 국방비($2.89T)와 국내 4사 수주 -84% 급감이 교차하는 구간입니다. 3.4조 원 유동화 실탄을 Stage-Gate로 통제하면서 대드론·AI OS·우주 DaaS·UMAA USV의 1단계 인증과 파일럿 수출을 동시 완수합니다.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/15 text-center">
+            <div class="p-3 rounded bg-white/10">
+              <div class="text-[11px] text-slate-300">P · 정치/정책</div>
+              <div id="pestValP" class="text-2xl font-black text-white mt-0.5">95</div>
+            </div>
+            <div class="p-3 rounded bg-white/10">
+              <div class="text-[11px] text-slate-300">E · 경제/비용</div>
+              <div id="pestValE" class="text-2xl font-black text-white mt-0.5">90</div>
+            </div>
+            <div class="p-3 rounded bg-white/10">
+              <div class="text-[11px] text-slate-300">S · 사회/교리</div>
+              <div id="pestValS" class="text-2xl font-black text-white mt-0.5">82</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--orange); color: var(--navy);">
+              <div class="text-[11px] font-bold">T · 기술/공급망</div>
+              <div id="pestValT" class="text-2xl font-black mt-0.5">96</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEST 3열 표 -->
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr style="background-color: var(--navy); color: #FFFFFF;">
+                <th class="py-3.5 px-4 font-bold w-[16%]">외부 요인</th>
+                <th class="py-3.5 px-4 font-bold w-[52%]">공개 근거와 사업 영향</th>
+                <th class="py-3.5 px-4 font-bold w-[32%]">확대 승인 전 심의 자료</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr>
+                <td class="py-4 px-4 font-black" style="color: var(--navy); background-color: var(--mist);"><span class="orange-num-badge mr-2">P</span>정치·정책</td>
+                <td class="py-4 px-4">EU EDIP 역내 부품 65% 의무(역외 상한 35%), 사우디 2030 현지화 50%, 한·EU IRIS² 협력 협정(2026.09) → 단순 직수출 한계, 현지 합작·SW 수출 필수</td>
+                <td class="py-4 px-4 font-medium" style="color: var(--blue);">유럽·중동 현지 JV 지분 구조안 및 ITAR·수출통제 사전 검토서</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-black" style="color: var(--navy); background-color: var(--mist);"><span class="orange-num-badge mr-2">E</span>경제·시장</td>
+                <td class="py-4 px-4">2025 글로벌 국방비 $2.89T(+2.9%)·Top100 $766B(+7.7%)이나 국내 4사 수주 -84% 급감; $50K 드론 vs $3M 요격탄 비용교환비 위기 심화</td>
+                <td class="py-4 px-4 font-medium" style="color: var(--blue);">B2B 구독(ARR)·SaaS 단가 모델 및 PRS 정산 스트레스 테스트 보고서</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-black" style="color: var(--navy); background-color: var(--mist);"><span class="orange-num-badge mr-2">S</span>사회·교리</td>
+                <td class="py-4 px-4">인명 손실 최소화(MUM-T 확산), 북미 AI 데이터센터·에너지 인프라 드론 위협, AI 표적 오인 리스크(CSIS 25%)에 따른 인간 통제 요구</td>
+                <td class="py-4 px-4 font-medium" style="color: var(--blue);">Human-in-the-Loop 감사 로그 규격서 및 민간 인프라 보안 인증 계획</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-black" style="color: var(--navy); background-color: var(--mist);"><span class="orange-num-badge mr-2">T</span>기술·공급망</td>
+                <td class="py-4 px-4">9M26 방산 VC $27.1B(1.9배), 해군 USV CAGR 30.0%, 궤도 엣지 AI 부상(범용 우주 데이터센터는 미검증); 중국 희토류 통제·레거시 반도체 단종(연 62만 종+)</td>
+                <td class="py-4 px-4 font-medium" style="color: var(--blue);">핵심 BOM 탈중국 이원화·선구매(LTB) 리스트 및 온보드 AI 실증 결과서</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-6 py-3.5 text-xs font-extrabold border-t" style="background-color: var(--mist); border-color: var(--line); color: var(--navy);">
+          확대 승인 원칙: 위 4대 심의 자료(현지화·PRS·AI 안전·탈중국 BOM) 확보를 2단계 투자 트랜치 해제 조건으로 명시합니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION DIVIDER 02 ==================== -->
+  <section class="relative overflow-hidden py-12 sm:py-16" style="background-color: var(--navy); color: var(--on-dark);">
+    <div class="divider-scan-bar" aria-hidden="true"></div>
+    <div class="reveal-item max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="chapter-label chapter-label-dark">PART 02 · 4 STRATEGIC GROWTH PILLARS</div>
+        <h2 class="text-2xl sm:text-4xl font-black leading-tight text-white">
+          4대 전략 신사업 상세 아키텍처 및<br>수익 모델 전환 전략
+        </h2>
+      </div>
+      <!-- 신사업 필터 탭 -->
+      <div class="no-print flex flex-wrap gap-2" role="tablist" aria-label="4대 신사업 상세 필터">
+        <button type="button" data-filter="all" class="pillar-tab hs-tab-btn-dark is-active">전체 보기 (4)</button>
+        <button type="button" data-filter="pillar1" class="pillar-tab hs-tab-btn-dark">01 · 대드론</button>
+        <button type="button" data-filter="pillar2" class="pillar-tab hs-tab-btn-dark">02 · K-래티스</button>
+        <button type="button" data-filter="pillar3" class="pillar-tab hs-tab-btn-dark">03 · 우주 DaaS</button>
+        <button type="button" data-filter="pillar4" class="pillar-tab hs-tab-btn-dark">04 · 자율 해양</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. 4 STRATEGIC PILLARS DEEP-DIVE ==================== -->
+  <section id="pillars" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+
+      <!-- PILLAR 01: 민·군 통합 대드론(C-UAS) -->
+      <article id="pillar1" class="reveal-item pillar-card hs-card overflow-hidden">
+        <div class="p-6 sm:p-8 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-4" style="background-color: var(--mist); border-color: var(--line);">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="orange-num-badge">01</span>
+              <span class="status-badge status-pilot">美 파일럿 계약</span>
+              <span class="status-badge status-verify">伊 레오나르도 MOU</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black" style="color: var(--navy);">글로벌 민·군 통합 대드론(C-UAS) 풀스택 방호 체계</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--slate);">
+              10km AESA 레이다 + AI 식별 + 발당 약 2,000원 ‘천광’ 레이저를 묶어 북미 AI 데이터센터·에너지 인프라와 NATO 군 기지를 동시 석권
+            </p>
+          </div>
+          <div class="shrink-0 text-left lg:text-right">
+            <div class="text-xs font-bold" style="color: var(--slate);">글로벌 C-UAS CAGR</div>
+            <div class="text-3xl sm:text-4xl font-black" style="color: var(--orange-text);">15.5%</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="text-xs font-extrabold" style="color: var(--blue);">K-IAMD 연계 3단계 통합 방호 아키텍처</div>
+            <div class="p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--line); background-color: var(--mist);">
+              <div>
+                <div class="text-xs font-extrabold" style="color: var(--blue);">1단계 · 탐지·식별 (Detect &amp; Classify)</div>
+                <div class="text-xs sm:text-sm font-bold mt-0.5">단거리 AESA 레이다 (10km / 5km / 1km) + AI 조류·드론 자동 식별 SW</div>
+              </div>
+              <span class="status-badge status-pilot self-start sm:self-center">美 리벨리온 계약</span>
+            </div>
+            <div class="flex justify-center text-slate-400">
+              <svg class="flow-arrow-y" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="2" x2="9" y2="15"/><polyline points="5,11 9,15 13,11"/></svg>
+            </div>
+            <div class="p-4 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="background-color: var(--navy); color: #FFFFFF;">
+              <div>
+                <div class="text-xs font-extrabold flex items-center gap-2" style="color: #FDBA8C;">
+                  <span class="w-2 h-2 rounded-full live-dot" style="background-color: var(--orange);"></span>
+                  <span>2단계 · 통합 관제 C2 (클라우드 구독형 / 군 폐쇄망)</span>
+                </div>
+                <div class="text-xs text-slate-200 mt-1">위협 우선순위 자동 산정 및 소프트킬·하드킬 최적 무장 할당</div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded self-start sm:self-center" style="background-color: var(--orange); color: var(--navy);">B2B 월정액 ARR</span>
+            </div>
+            <div class="flex justify-center text-slate-400">
+              <svg class="flow-arrow-y" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F37321" stroke-width="2"><line x1="9" y1="2" x2="9" y2="15"/><polyline points="5,11 9,15 13,11"/></svg>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-lg border hs-interactive-card" style="border-color: var(--line);">
+                <div class="text-[11px] font-bold" style="color: var(--slate);">3단계-A · 소프트킬</div>
+                <div class="text-xs font-extrabold mt-1">전파교란 재머·스푸핑</div>
+              </div>
+              <div class="p-3.5 rounded-lg border hs-interactive-card" style="border-color: var(--orange); background-color: var(--orange-tint);">
+                <div class="text-[11px] font-extrabold" style="color: var(--orange-text);">3단계-B · 하드킬 핵심</div>
+                <div class="text-xs font-extrabold mt-1" style="color: var(--navy);">‘천광’ 20~50kW (발당 2,000원)</div>
+              </div>
+              <div class="p-3.5 rounded-lg border hs-interactive-card" style="border-color: var(--line);">
+                <div class="text-[11px] font-bold" style="color: var(--slate);">3단계-C · 상위 방공</div>
+                <div class="text-xs font-extrabold mt-1">천궁-II · L-SAM 연동</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line);">
+              <div class="text-xs font-extrabold" style="color: var(--navy);">현재 근거 (2026.12 검증)</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--slate);">
+                <li>• <strong>미국 첫 돌파(26.11):</strong> 리벨리온 인더스트리즈 10km 단거리 AESA 파일럿 정식계약</li>
+                <li>• <strong>유럽 직결(26.12):</strong> 이탈리아 레오나르도 ‘천광’ 레이저 수출 MOU 체결</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line); background-color: var(--mist);">
+              <div class="text-xs font-extrabold" style="color: var(--orange-text);">매출 방식 &amp; 다음 조건</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--ink);">
+                <li>• 북미 데이터센터·정유사 대상 초기 설치 부담을 낮춘 <strong>월정액 구독(ARR)</strong> 모델 도입</li>
+                <li>• 레오나르도와 유럽 현지 합작으로 <strong>EU EDIP 역내 부품 65%</strong> 충족</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PILLAR 02: K-래티스 주권형 국방 AI OS -->
+      <article id="pillar2" class="reveal-item pillar-card hs-card overflow-hidden">
+        <div class="p-6 sm:p-8 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-4" style="background-color: var(--mist); border-color: var(--line);">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="orange-num-badge">02</span>
+              <span class="status-badge status-contract">KRIT 본계약 (250억)</span>
+              <span class="status-badge status-contract">CMMI Lv5 7회 연속</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black" style="color: var(--navy);">‘K-래티스(K-Lattice)’ 주권형 국방 AI 전장 OS 플랫폼</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--slate);">
+              미국 팔란티어·안두릴 종속을 회피하려는 중동·동남아·동유럽 동맹국에 한화 육·해·공·우주 통합 폐쇄망 AI OS를 번들 수출
+            </p>
+          </div>
+          <div class="shrink-0 text-left lg:text-right">
+            <div class="text-xs font-bold" style="color: var(--slate);">9M26 방산 테크 VC</div>
+            <div class="text-3xl sm:text-4xl font-black" style="color: var(--blue);">271억 달러</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="text-xs font-extrabold" style="color: var(--blue);">다영역 이기종 센서–AI OS–타격 통합 아키텍처</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line); background-color: var(--mist);"><strong>우주</strong><br><span style="color: var(--slate);">초소형 SAR</span></div>
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line); background-color: var(--mist);"><strong>공중</strong><br><span style="color: var(--slate);">KF-21 AESA</span></div>
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line); background-color: var(--mist);"><strong>해상</strong><br><span style="color: var(--slate);">함정 CMS·USV</span></div>
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line); background-color: var(--mist);"><strong>지상</strong><br><span style="color: var(--slate);">MFR·K2/K9</span></div>
+            </div>
+            <div class="flex justify-center py-0.5">
+              <svg class="flow-arrow-y" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#294A70" stroke-width="2"><line x1="9" y1="2" x2="9" y2="15"/><polyline points="5,11 9,15 13,11"/></svg>
+            </div>
+            <div class="relative overflow-hidden p-5 rounded-lg space-y-3" style="background-color: var(--navy); color: #FFFFFF;">
+              <div class="divider-scan-bar" aria-hidden="true"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                <span class="text-xs font-extrabold flex items-center gap-2" style="color: #FDBA8C;">
+                  <span class="w-2 h-2 rounded-full live-dot" style="background-color: var(--orange);"></span>
+                  <span>K-LATTICE 주권형 국방 AI OS (폐쇄망 / Air-gapped)</span>
+                </span>
+                <span class="text-[11px] font-bold text-slate-300">네이버·NHN클라우드 컨소시엄</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="p-3 rounded bg-white/10">
+                  <div class="font-bold text-white">국방 특화 초거대 LLM</div>
+                  <p class="text-[11px] text-slate-300 mt-1">KCCS 기반 다영역 전장 상황 인식 및 최적 결심 지원</p>
+                </div>
+                <div class="p-3 rounded bg-white/10 border border-[#F37321]/60">
+                  <div class="font-bold text-[#FDBA8C]">Human-in-the-Loop 검증</div>
+                  <p class="text-[11px] text-slate-200 mt-1">CSIS 지적 AI 표적 오인(25%) 차단 · 인간 최종 승인 감사 로그</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-center py-0.5">
+              <svg class="flow-arrow-y" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F37321" stroke-width="2"><line x1="9" y1="2" x2="9" y2="15"/><polyline points="5,11 9,15 13,11"/></svg>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line);"><strong>지상 화력</strong><br><span style="color: var(--slate);">K9 · 천무 · 레드백</span></div>
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line);"><strong>다층 방공</strong><br><span style="color: var(--slate);">천궁-II · L-SAM · 천광</span></div>
+              <div class="p-3 rounded-lg border hs-interactive-card" style="border-color: var(--line);"><strong>유·무인 복합</strong><br><span style="color: var(--slate);">전투 USV · UGV</span></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line);">
+              <div class="text-xs font-extrabold" style="color: var(--navy);">현재 근거 (2026.12 검증)</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--slate);">
+                <li>• <strong>공식 사업자(26.12.01):</strong> KRIT ‘국방 초거대 AI 지휘통제체계(KCCS)’ 약 250억 원 본계약 체결</li>
+                <li>• <strong>독보적 풀라인업:</strong> 방산전자 전 영역 센서 데이터와 ICT AI 역량을 동시 보유한 국내 유일 기업</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line); background-color: var(--mist);">
+              <div class="text-xs font-extrabold" style="color: var(--orange-text);">매출 방식 &amp; 다음 조건</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--ink);">
+                <li>• 한화에어로·오션 해외 수출 제안 시 <strong>K-래티스 OS 기본 번들링</strong></li>
+                <li>• 초기 구축비 외 <strong>연간 AI 재학습·위협 라이브러리 업데이트(SaaS)</strong> 계약 의무화</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PILLAR 03: 궤도 엣지 AI VLEO SAR (Space DaaS) -->
+      <article id="pillar3" class="reveal-item pillar-card hs-card overflow-hidden">
+        <div class="p-6 sm:p-8 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-4" style="background-color: var(--mist); border-color: var(--line);">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="orange-num-badge">03</span>
+              <span class="status-badge status-contract">ADD SAR 본계약 (3,350억)</span>
+              <span class="status-badge status-verify">제주우주센터 가동</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black" style="color: var(--navy);">‘궤도 엣지 AI’ 기반 VLEO SAR 실시간 정찰 구독(Space DaaS)</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--slate);">
+              제주우주센터(연 100기 양산)와 온보드 AI 칩을 결합해 우주에서 1~2분 내 즉시 표적을 식별·전송하는 실시간 구독 서비스 선점
+            </p>
+          </div>
+          <div class="shrink-0 text-left lg:text-right">
+            <div class="text-xs font-bold" style="color: var(--slate);">2028 글로벌 방위우주</div>
+            <div class="text-3xl sm:text-4xl font-black" style="color: var(--blue);">1,210억 달러</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-xs font-extrabold" style="color: var(--blue);">기존 정찰위성 vs 궤도 엣지 AI SAR 지연시간 비교</div>
+
+            <div class="p-4 rounded-lg border space-y-3" style="border-color: var(--line); background-color: var(--mist);">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-bold" style="color: var(--slate);">기존 SAR 위성 운용 (AS-IS)</span>
+                <span class="font-extrabold" style="color: var(--slate);">수십 분 ~ 수 시간 소요</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden bg-slate-200">
+                <div class="h-full rounded-full latency-bar-slow" style="background-color: var(--slate);"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                <div class="bg-white p-2.5 rounded border" style="border-color: var(--line);">1. 위성 촬영</div>
+                <div class="bg-white p-2.5 rounded border" style="border-color: var(--line);">2. 원시 다운링크</div>
+                <div class="bg-white p-2.5 rounded border" style="border-color: var(--line);">3. 지상 분석 판독</div>
+                <div class="bg-white p-2.5 rounded border" style="border-color: var(--line);">4. 전술망 전파</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-lg border-2 space-y-3" style="border-color: var(--blue); background-color: #FFFFFF;">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-extrabold" style="color: var(--navy);">궤도 엣지 AI VLEO SAR (TO-BE)</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-extrabold" style="background-color: var(--orange); color: var(--navy);">
+                  <span class="w-1.5 h-1.5 rounded-full live-dot" style="background-color: var(--navy);"></span>
+                  <span>1~2분 내 실시간 직송</span>
+                </span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--orange-tint);">
+                <div class="h-full rounded-full latency-bar-fast" style="background-color: var(--orange);"></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs">
+                <div class="p-3 rounded border" style="border-color: var(--line); background-color: var(--mist);">
+                  <div class="text-[11px] font-bold" style="color: var(--slate);">STEP 1</div>
+                  <div class="font-extrabold mt-0.5">0.15m급 VLEO SAR 촬영</div>
+                </div>
+                <div class="p-3 rounded float-subtle" style="background-color: var(--navy); color: #FFFFFF;">
+                  <div class="text-[11px] font-bold text-[#FDBA8C]">STEP 2 · ON-BOARD AI</div>
+                  <div class="font-extrabold mt-0.5">위성 내 AI 칩 표적 식별</div>
+                </div>
+                <div class="p-3 rounded border" style="border-color: var(--line); background-color: var(--mist);">
+                  <div class="text-[11px] font-bold" style="color: var(--slate);">STEP 3</div>
+                  <div class="font-extrabold mt-0.5">경량 좌표 K-래티스 직송</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-lg border-l-4 text-xs leading-relaxed" style="background-color: var(--orange-tint); border-color: var(--orange); color: var(--orange-text);">
+              <strong>기술 현실성 팩트체크 (과잉 선투자 차단):</strong> 미 GAO·BCG 분석상 범용 대형 AI 학습용 우주 데이터센터는 발사 단가·방열·방사선 차폐가 미검증 상태입니다. 따라서 1단계는 <strong>궤도 엣지 AI SAR 구독(DaaS)</strong>으로 수익화하고, 2030년 이후 하이브리드 클라우드로 확장합니다.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line);">
+              <div class="text-xs font-extrabold" style="color: var(--navy);">현재 근거 (2026.12 검증)</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--slate);">
+                <li>• <strong>제주우주센터:</strong> 연간 최대 100기 생산·열진공/근접전계 시험 자립(25.12 준공)</li>
+                <li>• <strong>ADD 본계약(26.12.03):</strong> 초소형 SAR 군집위성 개발 3,350억 원(~2031.11)</li>
+                <li>• <strong>한·EU IRIS²(26.09):</strong> 유럽 보안 위성군 협력 협정 체결</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line); background-color: var(--mist);">
+              <div class="text-xs font-extrabold" style="color: var(--orange-text);">2단계 사업화 전략</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--ink);">
+                <li>• <strong>1단계(27~29):</strong> 중동·동남아·동유럽 국방부 및 해양·에너지 민간 대상 연간 DaaS 선계약</li>
+                <li>• <strong>2단계(30~):</strong> 발사 단가 하락 시 자체 LEO 통신망 + 지상·우주 하이브리드 AI 클라우드</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PILLAR 04: UMAA 표준 자율 해양 유·무인 복합체계 -->
+      <article id="pillar4" class="reveal-item pillar-card hs-card overflow-hidden">
+        <div class="p-6 sm:p-8 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-4" style="background-color: var(--mist); border-color: var(--line);">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="orange-num-badge">04</span>
+              <span class="status-badge status-pilot">30톤 USV 진수</span>
+              <span class="status-badge status-verify">미 해군 UMAA 검증 중</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black" style="color: var(--navy);">UMAA 표준 자율 해양 유·무인 복합체계 (Combat USV + CMS)</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--slate);">
+              방산 최고 성장 분야(해군 USV 연 30.0%)에서 선체 건조 부담은 현지 야드에 맡기고 고마진 자율운항 SW·스마트 CMS 키트를 수출
+            </p>
+          </div>
+          <div class="shrink-0 text-left lg:text-right">
+            <div class="text-xs font-bold" style="color: var(--slate);">해군 USV CAGR (26~36)</div>
+            <div class="text-3xl sm:text-4xl font-black" style="color: var(--orange-text);">30.0%</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="text-xs font-extrabold" style="color: var(--blue);">자산 경량화(Asset-Light) 글로벌 수출 분업 구조</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-lg border space-y-2.5 hs-interactive-card" style="border-color: var(--line); background-color: var(--mist);">
+                <div class="text-xs font-extrabold" style="color: var(--slate);">현지 파트너 (선체 건조 · 현지화 충족)</div>
+                <div class="p-3 rounded bg-white border text-xs" style="border-color: var(--line);">
+                  <div class="font-bold" style="color: var(--navy);">미국: 한화디펜스USA (필리조선소)</div>
+                  <div class="mt-0.5" style="color: var(--slate);">TOTE VCM 구조로 미 해군 LSM(2.69억 달러, 1척+옵션 3척) 진입</div>
+                </div>
+                <div class="p-3 rounded bg-white border text-xs" style="border-color: var(--line);">
+                  <div class="font-bold" style="color: var(--navy);">중동·동남아·유럽 현지 조선 야드</div>
+                  <div class="mt-0.5" style="color: var(--slate);">미국 건조 규제 &amp; 사우디 50% 현지화 장벽 동시 우회</div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg border-2 space-y-2.5 hs-interactive-card" style="border-color: var(--navy); background-color: #FFFFFF;">
+                <div class="text-xs font-extrabold flex items-center justify-between" style="color: var(--navy);">
+                  <span>한화시스템 (고마진 핵심 두뇌 공급)</span>
+                  <span class="w-2 h-2 rounded-full live-dot" style="background-color: var(--orange);"></span>
+                </div>
+                <div class="p-3 rounded text-xs font-extrabold" style="background-color: var(--navy); color: #FFFFFF;">
+                  UMAA 표준 호환 자율운항 SW 키트
+                </div>
+                <div class="p-3 rounded border text-xs font-bold" style="border-color: var(--line); background-color: var(--mist);">
+                  AI 통합 전투체계 (스마트 배틀십 CMS)
+                </div>
+                <div class="p-3 rounded border text-xs font-bold" style="border-color: var(--line); background-color: var(--mist);">
+                  모듈형 무장 · AI 표적탐지 센서 연동
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-lg border-l-4" style="background-color: var(--mist); border-color: var(--blue);">
+                <strong>① 미국:</strong> UMAA 인증 후 미 해군 MUSV·군집 USV 진입
+              </div>
+              <div class="p-3 rounded-lg border-l-4" style="background-color: var(--mist); border-color: var(--orange);">
+                <strong>② 중동:</strong> 호르무즈·홍해 항로 및 해저 인프라 방호 USV
+              </div>
+              <div class="p-3 rounded-lg border-l-4" style="background-color: var(--mist); border-color: var(--slate);">
+                <strong>③ 아태·유럽:</strong> 노후 초계함 대체·기뢰전(MCM)·해저 감시
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-lg border space-y-2" style="border-color: var(--line);">
+              <div class="text-xs font-extrabold" style="color: var(--navy);">현재 근거 (2026.12 검증)</div>
+              <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--slate);">
+                <li>• <strong>실물 검증(26.07):</strong> 30톤급 전투용 USV 진수 완료, 140톤급 개발 추진</li>
+                <li>• <strong>표준 선점:</strong> 정찰 USV ‘해령’의 미 해군 UMAA 호환성 검증 착수</li>
+                <li>• <strong>우군 채널:</strong> 필리조선소 매각으로 적자는 털어내고 그룹 미국 야드를 SW 공급 채널로 활용</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-lg border" style="border-color: var(--line); background-color: var(--mist);">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs font-bold" style="color: var(--slate);">미 해군 FY26 자율해양 예산</span>
+                <span class="text-2xl font-black" style="color: var(--navy);">53억 달러</span>
+              </div>
+              <p class="text-xs mt-1" style="color: var(--slate);">‘골든 플리트’ 유·무인 혼합 함대 본격화 · 글로벌 USV 시장 $2.0B(26)→$27.6B(36)</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 06. 2027~2030 EXECUTION ROADMAP & RISK MATRIX ==================== -->
+  <section id="roadmap" class="py-16 sm:py-20 bg-white border-b scroll-mt-16" style="border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+      <div class="reveal-item space-y-2">
+        <div class="chapter-label">06 · EXECUTION TIMELINE &amp; RISK CONTROL</div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+          2027~2030년 3단계 실행 일정과 4대 핵심 리스크 선제 통제
+        </h2>
+        <p class="text-sm" style="color: var(--slate);">
+          아래 타임라인 블록을 클릭하면 해당 단계의 핵심 검증 지표(KPI)와 다음 단계 진입 조건(Gate)을 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 3단계 가로 타임라인 (Interactive Gantt) -->
+      <div class="reveal-item hs-card p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--line);">
+          <h3 class="text-base font-extrabold" style="color: var(--ink);">4대 신사업 3단계 실행 타임라인 (2027~2030+)</h3>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-bold" style="color: var(--slate);">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background-color: var(--orange);"></span>1단계: 검증·교두보(27)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background-color: var(--blue);"></span>2단계: 상용화·진입(28~29)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background-color: var(--navy);"></span>3단계: 스케일업(30+)</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <div class="min-w-[700px] space-y-3.5">
+            <!-- 연도 헤더 -->
+            <div class="grid grid-cols-12 text-xs font-extrabold pb-2 border-b" style="border-color: var(--line); color: var(--slate);">
+              <div class="col-span-3">추진 과제</div>
+              <div class="col-span-9 grid grid-cols-4 text-center">
+                <div class="border-l" style="border-color: var(--line);">2027</div>
+                <div class="border-l" style="border-color: var(--line);">2028</div>
+                <div class="border-l" style="border-color: var(--line);">2029</div>
+                <div class="border-l" style="border-color: var(--line);">2030+</div>
+              </div>
+            </div>
+
+            <!-- Row 1 -->
+            <div class="grid grid-cols-12 items-center">
+              <div class="col-span-3 pr-3 text-xs sm:text-sm font-extrabold" style="color: var(--navy);">01. 민·군 대드론</div>
+              <div class="col-span-9 grid grid-cols-4 gap-2">
+                <button type="button" onclick="showMilestone('01. 대드론 1단계 (2027)', '美 리벨리온 10km AESA 납품 완료 및 본양산 전환 · 5km/1km 보급형 출시 · 레오나르도 천광 본계약 및 50kW 시제품 검증', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-extrabold truncate hover:opacity-90 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">AESA·천광 검증</button>
+                <button type="button" onclick="showMilestone('01. 대드론 2단계 (2028~2029)', '북미 데이터센터·에너지 인프라 B2B 구독 고객 10곳+ 확보 및 유럽 현지 합작 생산 개시(EU EDIP 65% 충족)', this)" class="roadmap-btn col-span-2 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--blue);">북미 B2B 구독(10곳+) · 유럽 현지 합작</button>
+                <button type="button" onclick="showMilestone('01. 대드론 3단계 (2030+)', '글로벌 민·군 통합 C-UAS 구독 플랫폼(ARR) 및 K-IAMD 다층 방공 스케일업', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--navy);">글로벌 스케일업</button>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="grid grid-cols-12 items-center">
+              <div class="col-span-3 pr-3 text-xs sm:text-sm font-extrabold" style="color: var(--navy);">02. K-래티스 AI OS</div>
+              <div class="col-span-9 grid grid-cols-4 gap-2">
+                <button type="button" onclick="showMilestone('02. K-래티스 1단계 (2027)', 'KRIT 국방 초거대 AI(KCCS) 1차 폐쇄망 아키텍처 확정 및 Human-in-the-Loop 검증 체계 표준화', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-extrabold truncate hover:opacity-90 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">KCCS 1차 아키텍처</button>
+                <button type="button" onclick="showMilestone('02. K-래티스 2단계 (2028~2029)', '중동(천궁-II·L-SAM) 및 동유럽(K9·천무) 연동 수출형 K-래티스 번들 패키지 첫 해외 수주', this)" class="roadmap-btn col-span-2 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--blue);">수출형 번들(중동·동유럽) 첫 수주</button>
+                <button type="button" onclick="showMilestone('02. K-래티스 3단계 (2030+)', '연간 AI 모델 재학습·위협 라이브러리 업데이트 기반 SaaS 반복 매출 본격화 및 기업가치 리레이팅', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--navy);">SaaS 매출 본격화</button>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="grid grid-cols-12 items-center">
+              <div class="col-span-3 pr-3 text-xs sm:text-sm font-extrabold" style="color: var(--navy);">03. 궤도 엣지 SAR</div>
+              <div class="col-span-9 grid grid-cols-4 gap-2">
+                <button type="button" onclick="showMilestone('03. 우주 DaaS 1단계 (2027)', 'ADD 초소형 SAR 군집위성(3,350억) 체계 개발 및 제주우주센터 온보드 AI 프로세서 실증 착수', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-extrabold truncate hover:opacity-90 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">ADD SAR 체계 개발</button>
+                <button type="button" onclick="showMilestone('03. 우주 DaaS 2단계 (2028~2029)', '궤도 엣지 AI 탑재 VLEO SAR 실증기 발사, 중동·아태 DaaS 선계약 및 한·EU IRIS² 부품 공급 참여', this)" class="roadmap-btn col-span-2 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--blue);">궤도 엣지 AI 실증 발사 · DaaS 선계약</button>
+                <button type="button" onclick="showMilestone('03. 우주 DaaS 3단계 (2030+)', '자체 LEO 전술통신망 + 지상 국방 AI 데이터센터 + 궤도 AI 노드 결합 우주-지상 하이브리드 클라우드 가동', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--navy);">하이브리드 클라우드</button>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="grid grid-cols-12 items-center">
+              <div class="col-span-3 pr-3 text-xs sm:text-sm font-extrabold" style="color: var(--navy);">04. UMAA 자율 해양</div>
+              <div class="col-span-9 grid grid-cols-4 gap-2">
+                <button type="button" onclick="showMilestone('04. 자율 해양 1단계 (2027)', '정찰용 USV 해령 및 30톤급 전투 USV의 미 해군 UMAA 표준 호환성 인증 완료', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-extrabold truncate hover:opacity-90 cursor-pointer" style="background-color: var(--orange); color: var(--navy);">미 해군 UMAA 인증</button>
+                <button type="button" onclick="showMilestone('04. 자율 해양 2단계 (2028~2029)', '140톤급 전투 USV 진수 및 미국(필리조선소)·중동·아태 현지 야드 연계 자율운항 SW 키트 초도 수출', this)" class="roadmap-btn col-span-2 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--blue);">140톤 전투 USV · 자율운항 키트 수출</button>
+                <button type="button" onclick="showMilestone('04. 자율 해양 3단계 (2030+)', '미국·중동·인도태평양 하이브리드 함대 표준 자율운항 SW 및 스마트 CMS 공급사 지위 확립', this)" class="roadmap-btn col-span-1 px-3 py-2.5 rounded text-left text-xs font-bold text-white truncate hover:opacity-90 cursor-pointer" style="background-color: var(--navy);">하이브리드 함대 표준</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 선택 마일스톤 상세 패널 -->
+        <div id="msPanel" class="p-4 rounded-lg border-l-4 transition-colors" style="background-color: var(--mist); border-color: var(--orange);">
+          <div id="msTitle" class="text-xs font-extrabold" style="color: var(--orange-text);">마일스톤 상세 보기 · 위 로드맵 블록을 클릭하세요</div>
+          <p id="msDesc" class="text-xs sm:text-sm mt-1" style="color: var(--ink);">
+            각 단계별 검증 지표(KPI)와 다음 투자 트랜치 해제 조건(Stage-Gate)이 이곳에 표시됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 핵심 리스크 및 선제 대응 표 -->
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="px-6 py-4 border-b" style="background-color: var(--mist); border-color: var(--line);">
+          <h3 class="text-base font-extrabold" style="color: var(--ink);">4대 핵심 리스크 및 선제 대응 매트릭스</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr style="background-color: var(--navy); color: #FFFFFF;">
+                <th class="py-3 px-4 font-bold w-[18%]">리스크 영역</th>
+                <th class="py-3 px-4 font-bold w-[40%]">구체적 위협 요인 (팩트 기반)</th>
+                <th class="py-3 px-4 font-bold w-[42%]">선제 대응 방안</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold" style="color: var(--navy);">재무·PRS 정산</td>
+                <td class="py-3.5 px-4" style="color: var(--slate);">한화오션 주가 하락 시 PRS 정산 부담 및 필리조선소 채무보증($40M, ~2027.01)</td>
+                <td class="py-3.5 px-4 font-medium">PRS 시나리오별 현금 버퍼 상시 유지 및 필리조선소 잔여 보증 만기 해소 모니터링</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold" style="color: var(--navy);">조달 블록화</td>
+                <td class="py-3.5 px-4" style="color: var(--slate);">EU EDIP 역외 부품 상한 35%(역내 65% 의무), 사우디 50% 현지화</td>
+                <td class="py-3.5 px-4 font-medium">레오나르도(EU)·리벨리온(美)·SAMI(사우디) 현지 파트너 합작·SKD 조립으로 역내 공급자 지위 확보</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold" style="color: var(--navy);">공급망 병목</td>
+                <td class="py-3.5 px-4" style="color: var(--slate);">중국 희토류·자석 수출 통제, 레거시 반도체 단종(연 62만 종+), 소형 드론 부품 중국 의존</td>
+                <td class="py-3.5 px-4 font-medium">단거리 AESA·USV·위성 핵심 BOM 전수 점검 및 탈중국(Non-Chinese) 부품 조기 이원화·생애주기 선구매(LTB)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-extrabold" style="color: var(--navy);">AI·우주 기술 검증</td>
+                <td class="py-3.5 px-4" style="color: var(--slate);">AI 표적 오인 리스크(CSIS 25% 지적), 범용 우주 데이터센터 경제성 미검증</td>
+                <td class="py-3.5 px-4 font-medium">AI는 Human-in-the-Loop 검증 체계 표준화; 우주는 궤도 엣지 AI SAR(DaaS)부터 단계적 수익화</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 07. EXECUTIVE APPROVAL REQUEST ==================== -->
+  <section id="approval" class="py-16 sm:py-20 border-b scroll-mt-16" style="background-color: var(--mist); border-color: var(--line);">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
+      <div class="reveal-item flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="chapter-label">07 · DECISION ITEMS</div>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight" style="color: var(--ink);">
+            경영진 의사결정 승인 요청사항 (3건)
+          </h2>
+          <p class="text-sm" style="color: var(--slate);">
+            각 안건의 검토 체크박스를 선택하여 결재 진행 현황을 표시하고, PDF/인쇄본으로 바로 출력할 수 있습니다.
+          </p>
+        </div>
+        <div class="p-3 rounded-md bg-white border min-w-[190px] space-y-1.5" style="border-color: var(--navy);">
+          <div class="flex items-center justify-between text-xs font-extrabold" style="color: var(--navy);">
+            <span>결재 검토 진척도</span>
+            <span><span id="checkedCount" style="color: var(--orange-text);">0</span> / 3건</span>
+          </div>
+          <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--inactive);">
+            <div id="approvalBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--orange);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 승인 요청 3행 표 -->
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr style="background-color: var(--navy); color: #FFFFFF;">
+                <th class="py-3.5 px-4 font-bold w-[8%] text-center">검토</th>
+                <th class="py-3.5 px-4 font-bold w-[24%]">결정할 사항</th>
+                <th class="py-3.5 px-4 font-bold w-[40%]">승인 범위</th>
+                <th class="py-3.5 px-4 font-bold w-[28%]">다음 보고 자료</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr class="transition-colors">
+                <td class="py-4 px-4 text-center"><input type="checkbox" class="decision-check hs-checkbox mx-auto" aria-label="안건 1 조직 격상 승인 체크"></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);"><span class="orange-num-badge mr-2">1</span>조직 체계 격상</td>
+                <td class="py-4 px-4">신사업 TF팀을 <strong>‘대드론·국방AI·우주DaaS·자율해양’ 4개 CIC(사내독립기업)형 전담 사업 추진단</strong>으로 격상 및 본부장급 권한 부여</td>
+                <td class="py-4 px-4" style="color: var(--blue);">4개 추진단 조직 편제 및 핵심 인력(AI·RF·위성) 충원 계획서</td>
+              </tr>
+              <tr class="transition-colors">
+                <td class="py-4 px-4 text-center"><input type="checkbox" class="decision-check hs-checkbox mx-auto" aria-label="안건 2 예산 배정 승인 체크"></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);"><span class="orange-num-badge mr-2">2</span>1단계 Stage-Gate 예산</td>
+                <td class="py-4 px-4">3.4조 원 유동화 자금 내 <strong>PRS 정산 안전 버퍼 우선 설정</strong> 및 2027년 1단계 시드·양산 설비 투자(구미 AESA 자동화·UMAA 인증·궤도 엣지 AI 실증) 조건부 배정</td>
+                <td class="py-4 px-4" style="color: var(--blue);">PRS 시나리오별 현금 버퍼 산정안 및 2027 Gate 통과 기준서</td>
+              </tr>
+              <tr class="transition-colors">
+                <td class="py-4 px-4 text-center"><input type="checkbox" class="decision-check hs-checkbox mx-auto" aria-label="안건 3 그룹 시너지 승인 체크"></td>
+                <td class="py-4 px-4 font-extrabold" style="color: var(--navy);"><span class="orange-num-badge mr-2">3</span>그룹 번들링 협의체</td>
+                <td class="py-4 px-4">한화에어로스페이스·한화오션·한화디펜스USA(필리조선소)와의 <strong>‘해외 패키지 번들링(K-래티스 OS·USV·C-UAS 공동 제안)’ 협의체</strong> 즉시 가동</td>
+                <td class="py-4 px-4" style="color: var(--blue);">중동·유럽·미국 타깃 1차 공동 제안 패키지 로드맵</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- 하단 결과 띠 -->
+        <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t" style="background-color: var(--orange-tint); border-color: #F6C5A4;">
+          <div class="text-xs sm:text-sm font-extrabold" style="color: var(--orange-text);">
+            승인 시 2027년 1분기 내 4개 추진단 출범 및 1단계 검증 마일스톤(리벨리온 AESA·UMAA 인증·KCCS) 즉시 착수
+          </div>
+          <button id="decisionPrintBtn" type="button" class="no-print shrink-0 px-5 py-2.5 rounded-md text-xs font-extrabold cursor-pointer transition-opacity hover:opacity-90" style="background-color: var(--navy); color: #FFFFFF;">
+            결재본 PDF / 인쇄 출력
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APPENDIX: FACT-CHECK VERIFICATION ==================== -->
+  <section id="appendix" class="py-16 sm:py-20 bg-white scroll-mt-16">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-6">
+      <div class="reveal-item space-y-2">
+        <div class="chapter-label">APPENDIX · FACT-CHECK &amp; SOURCES</div>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight" style="color: var(--ink);">
+          최종 내용 검증 및 팩트체크 완료표 (2026.12.14 기준)
+        </h2>
+        <p class="text-xs sm:text-sm" style="color: var(--slate);">
+          보고서 내 허위·과장 정보 배제를 위해 모든 핵심 수치와 계약 상태를 공식 공시 및 권위 기관 자료와 교차 검증했습니다.
+        </p>
+      </div>
+
+      <div class="reveal-item hs-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr style="background-color: var(--mist); border-bottom: 2px solid var(--navy); color: var(--navy);">
+                <th class="py-3 px-4 font-extrabold w-[20%]">검증 항목</th>
+                <th class="py-3 px-4 font-extrabold w-[48%]">보고서 기재 내용</th>
+                <th class="py-3 px-4 font-extrabold w-[32%]">검증 결과 및 출처</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--line);">
+              <tr>
+                <td class="py-3 px-4 font-bold">글로벌 방산 거시 지표</td>
+                <td class="py-3 px-4">2025년 글로벌 국방비 2조 8,870억 달러(+2.9%), Top 100 매출 7,660억 달러(+7.7%)</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>SIPRI 2026년 공식 발표</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">글로벌 군사우주 지출</td>
+                <td class="py-3 px-4">Novaspace 기준 2025년 718억 달러 → 2028년 약 1,210억 달러 전망</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>Novaspace 2026년 11월 공개 자료</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">한화시스템 2026.3Q 실적</td>
+                <td class="py-3 px-4">9M26 매출 2조 3,637억 원(+29.0%), OP 3,024억 원(OPM 12.79%), 잔고 8조 8,653억 원</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>2026.10.27 실적 IR (계속영업 기준)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">자산 유동화 및 경영 체제</td>
+                <td class="py-3 px-4">양기원 대표 선임(26.09.18), 한화오션 PRS 약 3.08조 원 + 필리조선소 매각 3,251억 원</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>2026년 공시 및 IR 자료</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">품질 인증 및 신규 수주</td>
+                <td class="py-3 px-4">NATO AQAP-2110(26.11), CMMI Lv5 7회 연속(26.08), ADD SAR 3,350억(26.12), KRIT AI 250억(26.12)</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>공시 및 공식 보도자료 교차 검증</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold">대드론·레이저·해양 USV</td>
+                <td class="py-3 px-4">美 리벨리온 단거리 AESA(26.11), 레오나르도 ‘천광’ MOU(26.12), 30톤 USV 진수(26.07), 필리 LSM 진입(TOTE VCM)</td>
+                <td class="py-3 px-4"><span class="status-badge status-contract mr-1.5">검증 완료</span>공식 발표 및 2026.12 검증 보고서</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-8 px-5 sm:px-8 border-t text-xs" style="background-color: var(--navy); color: #94A3B8; border-color: rgba(255,255,255,0.1);">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div><strong class="text-white">한화시스템 신사업 TF팀</strong> · 임원 보고용 4대 전략 신사업 추진안 (대외비)</div>
+      <div>자료 기준일: 2026년 12월 14일 · 한화시스템 공식 홈페이지 디자인 가이드 적용</div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING BRIEFING DOCK ==================== -->
+  <aside class="briefing-dock no-print hidden sm:flex" aria-label="발표 섹션 빠른 이동">
+    <span class="w-2 h-2 rounded-full live-dot" style="background-color: var(--orange);"></span>
+    <span id="dockLabel" class="text-xs font-extrabold min-w-[104px]">표지 · 브리핑</span>
+    <div class="flex items-center gap-1.5 pl-2 border-l border-white/20">
+      <button id="dockPrevBtn" type="button" class="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 hover:bg-white/20 text-white cursor-pointer">이전</button>
+      <button id="dockNextBtn" type="button" class="px-2.5 py-1 rounded text-[11px] font-extrabold cursor-pointer transition-opacity hover:opacity-90" style="background-color: var(--orange); color: var(--navy);">다음</button>
+    </div>
+  </aside>
+
+  <!-- ==================== INTERACTIVE INFOGRAPHIC SCRIPT ==================== -->
+  <script>
+    let cagrChartInstance = null;
+    let pestRadarInstance = null;
+    let currentPestKey = 'base';
+
+    // PEST 시나리오 데이터 (TF 정성 시뮬레이션)
+    const PEST_SCENARIOS = {
+      base: {
+        tag: '4대 축 균형 대응',
+        title: '기본 시나리오 (2026 기준): 재무장·SDD·블록화 3중 전환 동시 대응',
+        summary: '사상 최대 글로벌 국방비($2.89T)와 국내 4사 수주 -84% 급감이 교차하는 구간입니다. 3.4조 원 유동화 실탄을 Stage-Gate로 통제하면서 대드론·AI OS·우주 DaaS·UMAA USV의 1단계 인증과 파일럿 수출을 동시 완수합니다.',
+        scores: [95, 90, 82, 96]
+      },
+      escalation: {
+        tag: '대드론·SAR 최우선',
+        title: '지정학 격화 시나리오: 비대칭 소모전 심화 및 대드론·실시간 정찰 긴급 증산',
+        summary: '중동·유럽 분쟁 장기화로 저가 드론·요격탄 고갈이 심화되는 시나리오입니다. 구미 단거리 AESA 자동화 라인과 천광 레이저 50kW 양산, 궤도 엣지 AI SAR 실시간 정찰 구독(DaaS) 조기 전력화에 자본을 집중합니다.',
+        scores: [98, 94, 92, 95]
+      },
+      protectionism: {
+        tag: '현지 합작·SW 키트',
+        title: '블록 보호무역 심화 시나리오: EU EDIP 65%·사우디 50%·중국 공급망 통제 극대화',
+        summary: '완제품 직수출 장벽이 최고조에 달하는 시나리오입니다. 레오나르도(EU)·필리조선소(美)·SAMI(사우디) 현지 합작과 선체 제외 SW 키트(UMAA·K-래티스) 경량화 수출, 탈중국 BOM 이원화(LTB)를 최우선 가동합니다.',
+        scores: [99, 86, 78, 98]
+      }
+    };
+
+    // 자본 배분 시뮬레이터 프리셋 (3.40조 원 기준 TF 가정)
+    const CAPITAL_PRESETS = {
+      conservative: { buf: 40, short: 40, space: 20 },
+      balanced:     { buf: 30, short: 45, space: 25 },
+      growth:       { buf: 20, short: 50, space: 30 }
+    };
+
+    // 섹션 목록 (플로팅 브리핑 도크 이동용)
+    const SECTIONS = [
+      { id: 'cover', label: '표지 · 브리핑' },
+      { id: 'summary', label: '00 · 경영진 요약' },
+      { id: 'market', label: '01 · 자본 재배치' },
+      { id: 'swot', label: '02 · SWOT 분석' },
+      { id: 'three-c', label: '03 · 3C 비교' },
+      { id: 'pest', label: '04 · PEST 분석' },
+      { id: 'pillars', label: '05 · 4대 신사업' },
+      { id: 'roadmap', label: '06 · 실행 로드맵' },
+      { id: 'approval', label: '07 · 승인 요청' },
+      { id: 'appendix', label: '부록 · 팩트체크' }
+    ];
+    let currentSectionIdx = 0;
+
+    // 1. CAGR 가로 막대 차트 (기본 #294A70 블루, 핵심 단일 강조 #F37321)
+    function renderCagrChart() {
+      try {
+        const canvas = document.getElementById('cagrChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+        if (cagrChartInstance) cagrChartInstance.destroy();
+
+        cagrChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: [
+              '해군 무인수상정 (USV)',
+              '배회탄 (자폭드론 중간값)',
+              '자율 해양 무인체계 (ANV)',
+              '대드론 방호 (C-UAS)',
+              '우주 군사화 (아태)',
+              '전통 지상 (전차·화포)'
+            ],
+            datasets: [{
+              label: 'CAGR (%)',
+              data: [30.0, 22.9, 15.6, 15.5, 9.4, 4.5],
+              backgroundColor: ['#F37321', '#294A70', '#294A70', '#294A70', '#5B6471', '#CBD5E1'],
+              borderRadius: 4,
+              barThickness: 20
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0A1423',
+                titleColor: '#FFFFFF',
+                bodyColor: '#F4F6F8',
+                padding: 10,
+                callbacks: { label: (ctx) => ` 연평균 성장률(CAGR): ${ctx.parsed.x}%` }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 35,
+                grid: { color: '#E2E8F0' },
+                ticks: { color: '#5B6471', font: { size: 11, weight: '600' }, callback: (v) => v + '%' }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: '#282828', font: { family: 'Noto Sans KR', size: 12, weight: '700' } }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.error('CAGR chart error:', err);
+      }
+    }
+
+    // 2. PEST 레이더 차트
+    function renderPestRadar() {
+      try {
+        const canvas = document.getElementById('pestRadarChart');
+        if (!canvas || typeof Chart === 'undefined') return;
+        const scn = PEST_SCENARIOS[currentPestKey] || PEST_SCENARIOS.base;
+        if (pestRadarInstance) pestRadarInstance.destroy();
+
+        pestRadarInstance = new Chart(canvas.getContext('2d'), {
+          type: 'radar',
+          data: {
+            labels: ['P · 정치/정책', 'E · 경제/비용', 'S · 사회/교리', 'T · 기술/공급망'],
+            datasets: [{
+              label: scn.tag,
+              data: scn.scores,
+              borderColor: '#F37321',
+              backgroundColor: 'rgba(243, 115, 33, 0.16)',
+              borderWidth: 2,
+              pointBackgroundColor: '#0A1423',
+              pointBorderColor: '#F37321',
+              pointRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              r: {
+                min: 50,
+                max: 100,
+                ticks: { display: false, stepSize: 10 },
+                grid: { color: '#D7DDE4' },
+                angleLines: { color: '#D7DDE4' },
+                pointLabels: { color: '#282828', font: { family: 'Noto Sans KR', size: 11, weight: '700' } }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.error('PEST radar error:', err);
+      }
+    }
+
+    // 3. PEST 시나리오 전환
+    function setPestScenario(key) {
+      const scn = PEST_SCENARIOS[key];
+      if (!scn) return;
+      currentPestKey = key;
+
+      document.querySelectorAll('.pest-scn-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-pest') === key);
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('pestScnTag', scn.tag);
+      setTxt('pestScnTitle', scn.title);
+      setTxt('pestScnSummary', scn.summary);
+      setTxt('pestValP', scn.scores[0]);
+      setTxt('pestValE', scn.scores[1]);
+      setTxt('pestValS', scn.scores[2]);
+      setTxt('pestValT', scn.scores[3]);
+      renderPestRadar();
+    }
+
+    // 4. 자본 배분 시뮬레이터 업데이트
+    function setCapitalPreset(key) {
+      const p = CAPITAL_PRESETS[key];
+      if (!p) return;
+      const total = 3.40;
+
+      document.querySelectorAll('.cap-preset-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-cap') === key);
+      });
+
+      const segBuf = document.getElementById('capSegBuffer');
+      const segShort = document.getElementById('capSegShort');
+      const segSpace = document.getElementById('capSegSpace');
+      if (segBuf) { segBuf.style.width = p.buf + '%'; segBuf.textContent = `PRS 버퍼 ${p.buf}%`; }
+      if (segShort) { segShort.style.width = p.short + '%'; segShort.textContent = `단기 회수 3축 ${p.short}%`; }
+      if (segSpace) { segSpace.style.width = p.space + '%'; segSpace.textContent = `우주 DaaS ${p.space}%`; }
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('capValBuffer', `${(total * p.buf / 100).toFixed(2)}조 원 (${p.buf}%)`);
+      setTxt('capValShort', `${(total * p.short / 100).toFixed(2)}조 원 (${p.short}%)`);
+      setTxt('capValSpace', `${(total * p.space / 100).toFixed(2)}조 원 (${p.space}%)`);
+    }
+
+    // 5. Cross-SWOT ↔ SWOT 사분면 연동 강조
+    function highlightCrossSwot(mode) {
+      const pairs = { SO: ['S', 'O'], WO: ['W', 'O'], ST: ['S', 'T'], WT: ['W', 'T'] };
+      document.querySelectorAll('.cross-swot-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-cross') === mode);
+      });
+
+      ['S', 'W', 'O', 'T'].forEach(letter => {
+        const el = document.getElementById(`swot-${letter}`);
+        if (!el) return;
+        el.classList.remove('is-highlighted', 'is-dimmed');
+        if (mode !== 'reset' && pairs[mode]) {
+          if (pairs[mode].includes(letter)) el.classList.add('is-highlighted');
+          else el.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    // 6. 4대 신사업 필터 & 포커스 스크롤
+    function applyPillarFilter(filterId) {
+      document.querySelectorAll('.pillar-tab').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-filter') === filterId);
+      });
+      document.querySelectorAll('.pillar-card').forEach(card => {
+        const show = filterId === 'all' || card.id === filterId;
+        card.style.display = show ? 'block' : 'none';
+        if (show) card.classList.add('is-visible');
+      });
+    }
+
+    function focusPillar(pillarId) {
+      applyPillarFilter('all');
+      const target = document.getElementById(pillarId);
+      if (target) {
+        target.classList.add('is-visible');
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // 7. 로드맵 마일스톤 상세 출력
+    function showMilestone(title, desc, btnEl) {
+      const t = document.getElementById('msTitle');
+      const d = document.getElementById('msDesc');
+      const panel = document.getElementById('msPanel');
+
+      document.querySelectorAll('.roadmap-btn').forEach(b => b.classList.remove('is-active-ms'));
+      if (btnEl) btnEl.classList.add('is-active-ms');
+
+      if (t) t.textContent = title;
+      if (d) d.textContent = desc;
+      if (panel) {
+        panel.classList.remove('ms-flash');
+        void panel.offsetWidth;
+        panel.classList.add('ms-flash');
+      }
+    }
+
+    // 8. 표지 4대 KPI 카운트업 애니메이션
+    function runHeroCountUp() {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const els = document.querySelectorAll('.kpi-countup');
+        const duration = 1050;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          els.forEach(el => {
+            const target = parseFloat(el.getAttribute('data-target'));
+            const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            const prefix = el.getAttribute('data-prefix') || '';
+            const suffix = el.getAttribute('data-suffix') || '';
+            if (!isNaN(target)) {
+              el.textContent = `${prefix}${(target * eased).toFixed(decimals)}${suffix}`;
+            }
+          });
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      } catch (err) {
+        console.error('Count-up error:', err);
+      }
+    }
+
+    // 9. 스크롤 리빌 (IntersectionObserver + 안전 폴백)
+    function initScrollReveal() {
+      try {
+        const items = document.querySelectorAll('.reveal-item');
+        if (!items.length || !('IntersectionObserver' in window)) return;
+
+        document.documentElement.classList.add('js-ready');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+        items.forEach(el => observer.observe(el));
+
+        // 혹시라도 뷰포트 판정이 지연된 요소가 보이지 않는 문제 방지
+        setTimeout(() => {
+          items.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 120) el.classList.add('is-visible');
+          });
+        }, 400);
+      } catch (err) {
+        document.documentElement.classList.remove('js-ready');
+      }
+    }
+
+    // 10. 스크롤 진행 바 & 플로팅 도크 섹션 추적
+    function handleScroll() {
+      const bar = document.getElementById('scrollProgress');
+      if (bar) {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }
+
+      const offset = window.scrollY + 180;
+      SECTIONS.forEach((s, idx) => {
+        const el = document.getElementById(s.id);
+        if (el && el.offsetTop <= offset) currentSectionIdx = idx;
+      });
+      const dockLabel = document.getElementById('dockLabel');
+      if (dockLabel && SECTIONS[currentSectionIdx]) {
+        dockLabel.textContent = SECTIONS[currentSectionIdx].label;
+      }
+    }
+
+    function navigateSection(delta) {
+      const next = Math.min(SECTIONS.length - 1, Math.max(0, currentSectionIdx + delta));
+      const target = document.getElementById(SECTIONS[next].id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 11. 전체 초기화
+    function initDashboard() {
+      renderCagrChart();
+      renderPestRadar();
+      handleScroll();
+      runHeroCountUp();
+      initScrollReveal();
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        if (cagrChartInstance) cagrChartInstance.resize();
+        if (pestRadarInstance) pestRadarInstance.resize();
+      });
+
+      // 버튼 이벤트 바인딩
+      document.querySelectorAll('.cap-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => setCapitalPreset(btn.getAttribute('data-cap')));
+      });
+      document.querySelectorAll('.cross-swot-btn').forEach(btn => {
+        btn.addEventListener('click', () => highlightCrossSwot(btn.getAttribute('data-cross')));
+      });
+      document.querySelectorAll('.pest-scn-btn').forEach(btn => {
+        btn.addEventListener('click', () => setPestScenario(btn.getAttribute('data-pest')));
+      });
+      document.querySelectorAll('.pillar-tab').forEach(btn => {
+        btn.addEventListener('click', () => applyPillarFilter(btn.getAttribute('data-filter')));
+      });
+
+      const prevBtn = document.getElementById('dockPrevBtn');
+      const nextBtn = document.getElementById('dockNextBtn');
+      if (prevBtn) prevBtn.addEventListener('click', () => navigateSection(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => navigateSection(1));
+
+      // 모바일 메뉴 토글
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 인쇄 / PDF 출력
+      const doPrint = () => {
+        applyPillarFilter('all');
+        highlightCrossSwot('reset');
+        document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('is-visible'));
+        window.print();
+      };
+      ['printBtn', 'mobilePrintBtn', 'decisionPrintBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', doPrint);
+      });
+
+      // 의사결정 체크박스 카운터 + 진척도 바
+      const checks = document.querySelectorAll('.decision-check');
+      const countEl = document.getElementById('checkedCount');
+      const barEl = document.getElementById('approvalBar');
+      checks.forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checked = document.querySelectorAll('.decision-check:checked').length;
+          if (countEl) countEl.textContent = checked;
+          if (barEl) barEl.style.width = `${(checked / checks.length) * 100}%`;
+          const row = cb.closest('tr');
+          if (row) row.style.backgroundColor = cb.checked ? '#FFFBF8' : '#FFFFFF';
+        });
+      });
+    }
+
+    if (document.readyState === 'complete') {
+      initDashboard();
+    } else {
+      window.addEventListener('load', initDashboard);
+    }
+  </script>
+</body>
+</html>
